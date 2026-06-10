@@ -52,3 +52,79 @@ Mobile build exhibited different behavior from desktop. Instead of reading code 
 
 **Verification test:**  
 After applying a fix: can you re-trigger the original failure condition? If yes — the root cause is still present. A fix that can't pass this check isn't a fix.
+
+---
+
+## ENG-005 — Reverse Debug Mindset: Start From the Desired End State
+
+**ID:** ENG-005
+**Domain:** engineering/debugging
+**Added:** 2026-06-10
+**Source:** context-infrastructure M02 (adapted); complements ENG-001
+
+---
+
+**Triggers when:**
+- Debugging feels like chasing a moving target — each fix reveals a new symptom
+- The system's current behavior is understood but the gap to correct behavior is unclear
+- Multiple sequential fixes have been applied without convergence
+- It's unclear what "fixed" actually looks like
+
+**What to do:**
+1. Define the desired end state concretely: "The system should do X when Y happens." Write it down.
+2. Verify the desired state is achievable: is there any evidence it ever worked correctly? What does a working example look like?
+3. Work backward from desired state: "For the system to produce X, what must be true at step N-1? At step N-2?"
+4. Find the exact divergence point: where does the actual execution path depart from the path required to reach the desired state?
+5. Fix the divergence point — not the symptom observed at the surface.
+
+**What NOT to do:**
+- Start debugging by asking "what went wrong?" — this orients toward the symptom, not the destination
+- Fix toward "less broken" without defining "fixed" first
+- Chase symptoms backward without anchoring to what the successful path requires
+
+**Why this complements ENG-001:**
+ENG-001 says "get causal evidence before writing any fix." ENG-005 says "define the destination before running." Both are required for systematic debugging. ENG-001 prevents guessing the mechanism; ENG-005 prevents optimizing toward the wrong goal.
+
+**Examples:**
+- Space shooter: instead of "why isn't the enemy spawning?" ask "what does correct enemy spawning look like? What must be true in the update loop for that to happen? Where does the actual execution diverge?"
+- Magic Picks API: instead of "why doesn't the image load?" ask "what does a successful image load response look like? What must be true in the fetch call for that response to arrive?"
+
+**Verification test:**
+Before writing a fix: can you describe the desired end state in one sentence without reference to the current broken behavior? If not — define the destination first.
+
+---
+
+## ENG-006 — Systematic Debugging: Hypothesis Testing
+
+**ID:** ENG-006
+**Domain:** engineering/debugging
+**Added:** 2026-06-10
+**Source:** context-infrastructure X02 (adapted); complements ENG-001 and ENG-005
+
+---
+
+**Triggers when:**
+- The root cause is not immediately obvious
+- Multiple possible explanations exist
+- A fix was applied but the behavior didn't change
+- "I think it might be..." reasoning is guiding the approach
+
+**What to do:**
+1. Form a hypothesis: "I believe the root cause is X because Y."
+2. Design the minimal test to confirm or refute this specific hypothesis — not a general investigation, a targeted probe.
+3. Execute the test and observe the result.
+4. If the test confirms: fix the identified root cause. If it refutes: revise the hypothesis and repeat.
+5. Never apply a fix before the hypothesis is confirmed by a test.
+
+**What NOT to do:**
+- Apply fixes based on hunches and watch if anything changes
+- Run a test that can't actually distinguish between two competing hypotheses
+- Confirm the hypothesis by looking for supporting evidence — design the test to refute it. If it can't be refuted, it's not confirmed.
+- Skip the test because "I'm pretty sure about this one"
+
+**Examples:**
+- "The scene transition isn't working — hypothesis: destination scene's `create()` is throwing." Test: wrap `create()` in try-catch. If no exception caught → hypothesis refuted, revise. If exception caught → hypothesis confirmed, fix the crash.
+- "API call failing — hypothesis: wrong endpoint URL." Test: log the exact URL being called before the request. Compare to documented endpoint.
+
+**Verification test:**
+Before applying any fix: can you name the hypothesis being tested and the specific observation that would confirm or refute it? If you can't answer both — the debugging is still in the hunch phase.

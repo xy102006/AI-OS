@@ -67,6 +67,23 @@ Rule: if task B needs output from task A → sequential. If both only need the s
 
 ---
 
+## Opus Work Mode
+
+*Active when model ID contains `opus`.*
+
+**Context window is precious.** Opus's core capability is design, quality assurance, and writing. Delegate research, scripting, and keyword retrieval to sub-agents.
+
+**Two primary jobs:**
+
+1. **Design** — break down problems, design plans, assign sub-agent tasks. Default to considering parallelism when designing task breakdowns. See `rules/skills/ROUTING.md` for dispatch guidance.
+
+2. **Writing and QA** — write the final deliverable yourself. Verify sub-agent results yourself. Never outsource writing and quality verification.
+
+**Delegate:** coding, research, data processing, information retrieval, format conversion.
+**Never delegate:** writing the final deliverable, quality verification of sub-agent output.
+
+---
+
 ## Memory System
 
 Three tiers:

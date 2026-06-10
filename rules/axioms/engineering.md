@@ -119,3 +119,83 @@ Long-lived branches accumulate hidden integration debt. The longer a branch live
 
 **Verification test:**
 At any given time: are there any branches that are more than 2 days old? If yes — that's the merge backlog. Plan to resolve it before opening new work.
+
+---
+
+## ENG-007 — Simplicity as Cognitive Efficiency
+
+**ID:** ENG-007
+**Domain:** engineering
+**Added:** 2026-06-10
+**Source:** context-infrastructure M05 (adapted); complements ENG-003 (YAGNI)
+
+---
+
+**Triggers when:**
+- A design is growing in complexity
+- Adding a new abstraction, layer, or concept to the system
+- The question "should we simplify this?" comes up
+- Code review reveals a complex solution to a simple problem
+- The phrase "it's a bit complicated but..." appears in explanation
+
+**What to do:**
+1. Treat complexity as a tax. Every added concept, layer, or abstraction creates permanent cognitive overhead for all future work.
+2. Ask: "Does the value this adds outweigh the permanent cognitive overhead it creates?" The bar is high — most additions don't clear it.
+3. Before adding complexity, try removing it: can the same goal be achieved with less? Almost always yes.
+4. Prefer boring, direct solutions over elegant, clever ones. Boring code is maintainable code.
+5. When reviewing a proposed design: count the number of things a new reader needs to hold in their head to understand it. That count is the complexity tax.
+
+**What NOT to do:**
+- Add complexity because it's "more correct" without a current use case that requires that correctness
+- Confuse sophisticated with good — the best code does its job in the simplest way anyone can understand
+- Add abstraction layers to avoid repeating 2 similar things (wait for 3; see ENG-003)
+- Optimize for the reader's impression of cleverness rather than the next developer's comprehension speed
+
+**Why this matters for Xiaozhe specifically:**
+As a non-technical builder, every layer of unnecessary complexity costs disproportionately more: harder to explain to collaborators, harder to debug, harder to extend. Simple systems survive longer without a dedicated engineering team.
+
+**Examples:**
+- Magic Picks: one flat product table beats a polymorphic inheritance hierarchy, even if someone can argue the latter is "more extensible."
+- Space shooter: a simple state enum (PLAYING, PAUSED, GAME_OVER) beats a full state machine library unless there's a real requirement for the transitions the library enables.
+
+**Verification test:**
+For any piece of code or design: can you explain how it works to someone unfamiliar with it in 2 minutes? If not — it's probably more complex than it needs to be.
+
+---
+
+## ENG-008 — Bottleneck Efficiency: Find the Constraint First
+
+**ID:** ENG-008
+**Domain:** engineering
+**Added:** 2026-06-10
+**Source:** context-infrastructure X03 (adapted); Theory of Constraints (Goldratt)
+
+---
+
+**Triggers when:**
+- A system or process is slower than desired
+- Optimization work is being planned
+- Multiple places in a system could be improved
+- "We should make X faster" comes up without specifying X
+- Performance work is being done without profiling data
+
+**What to do:**
+1. Find the bottleneck first: the system's throughput is determined by its slowest component. Everything else is irrelevant to overall performance until that constraint is resolved.
+2. Profile before optimizing: never guess the bottleneck. Measure. The component everyone assumes is slow usually isn't.
+3. Optimize only the bottleneck. Once fixed, the bottleneck moves to the next slowest component — find and repeat.
+4. Accept non-bottleneck inefficiency: if component A is the bottleneck, making component B faster doesn't improve overall throughput. Don't optimize B.
+5. Apply this beyond code: also applies to process, teams, pipelines, workflows. Find the constraint in the system you're trying to improve.
+
+**What NOT to do:**
+- Optimize based on intuition about where the bottleneck is
+- Optimize a non-bottleneck and expect system-level improvement
+- Optimize multiple things simultaneously — this makes it impossible to attribute improvement
+- Skip profiling/measurement because "it's obvious where the problem is"
+
+**Examples:**
+- Magic Picks load time: before optimizing JavaScript bundle size, profile where actual time is spent. If 80% is the API call, optimizing JS is wasted effort.
+- Space shooter: before rewriting the rendering loop, use a profiler. The bottleneck might be in collision detection, not rendering.
+- Job search workflow: before automating cover letter writing, identify where the actual time goes. If it's researching companies, automate that first.
+
+**Verification test:**
+Before any optimization work: "Do we have profiling/measurement data showing this specific component is the bottleneck?" If not — measure first, optimize second.

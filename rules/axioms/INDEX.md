@@ -14,7 +14,7 @@ Sources: ...
 Added / Last validated: ...
 ```
 
-**Total axioms:** 22 across 8 domains. Version 0.2.0.
+**Total axioms:** 26 across 8 domains. Version 0.3.0.
 
 ---
 
@@ -33,6 +33,10 @@ Added / Last validated: ...
 | ENG-002 | Red-Green-Refactor: tests as design, not QA | engineering | engineering.md |
 | ENG-003 | YAGNI: build what you need now, not later | engineering | engineering.md |
 | ENG-004 | Short-lived branches: trunk-based development | engineering | engineering.md |
+| ENG-005 | Reverse debug mindset: start from the desired end state | engineering/debugging | debugging.md |
+| ENG-006 | Systematic debugging: hypothesis testing | engineering/debugging | debugging.md |
+| ENG-007 | Simplicity as cognitive efficiency | engineering | engineering.md |
+| ENG-008 | Bottleneck efficiency: find the constraint first | engineering | engineering.md |
 | TST-001 | Testing Trophy: integration tests are the high-value middle | testing | testing.md |
 | TST-002 | Testing as investigation, not verification | testing | testing.md |
 | TST-003 | Shift left: quality is a design decision | testing | testing.md |
@@ -51,16 +55,18 @@ Added / Last validated: ...
 
 | Task | Load These Axioms |
 |------|-------------------|
-| Bug / unexpected behavior | ENG-001 (always first) |
+| Bug / unexpected behavior | ENG-001 (always first), ENG-005, ENG-006 |
 | New feature or product | PRD-001, PRD-002, PRD-003 |
 | Prioritization question | PRD-004 |
-| Architecture / system design | ARC-001, ARC-002, ARC-003 |
+| Architecture / system design | ARC-001, ARC-002, ARC-003, ENG-007 |
 | Writing tests | ENG-002, TST-001, TST-003 |
-| Debugging | ENG-001, TST-002 |
+| Debugging | ENG-001, ENG-005, ENG-006, TST-002 |
+| Performance optimization | ENG-008 (bottleneck first) |
 | Shipping / launching | SHP-001, SHP-002 |
 | Market research / idea validation | RES-001, RES-002, RES-003 |
 | Writing for Xiaozhe | COM-001, COM-002 |
 | Stakeholder / exec communication | COM-001, COM-002, COM-003 |
+| Code complexity review | ENG-003, ENG-007 |
 
 ---
 
@@ -81,3 +87,4 @@ Added / Last validated: ...
 - **Lisa Crispin & Janet Gregory** — TST-003
 - **Barbara Minto** — COM-001
 - **Session learning (space shooter)** — ENG-001
+- **context-infrastructure (grapeot)** — ENG-005, ENG-006, ENG-007, ENG-008
