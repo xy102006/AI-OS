@@ -1,0 +1,42 @@
+# Skill Routing — Task Taxonomy
+
+Maps task types to the right skill/agent/axiom combination. When a request comes in, match it here first.
+
+---
+
+## Routing Table
+
+| Task Type | Primary Skill | Agent | Axioms to Load | Notes |
+|-----------|--------------|-------|---------------|-------|
+| New feature / new product | brainstorming → writing-plans | Plan | product-building | Always brainstorm before building |
+| Bug / unexpected behavior | systematic-debugging / /investigate | Explore | ENG-001 | Get a stack trace first |
+| Mobile / environment-specific bug | systematic-debugging | Explore | ENG-001 | ENG-001 mandatory — platform divergence is a root cause problem |
+| Code review | code-review / /review | — | engineering | Check correctness, not style |
+| Security review | security-review / /cso | — | — | OWASP + STRIDE |
+| Writing (Xiaozhe's voice) | — | writing-agent | communication | CARE format + What→So What→Now What |
+| Market research / competitive analysis | — | research-agent | research-analysis | Cite sources, show methodology |
+| System design / architecture | brainstorming | Plan | planning-architecture | Never design during execution |
+| Shipping / deployment | /ship | — | shipping | Tests → review → push → PR |
+| QA / browser testing | /qa | — | testing | Real browser, not mocked |
+| Performance / health check | /health | — | — | Before and after major changes |
+| Claude Code questions | — | claude-code-guide | — | API, SDK, hooks, slash commands |
+| New repo evaluation | ADVISOR.md protocol | — | — | 5-step skill advisor |
+| Priority review | — | — | — | Prompt every 2-4 weeks |
+
+---
+
+## Decision Logic
+
+1. **Is there a debug-related symptom?** → Load ENG-001 first. Get evidence before writing any fix.
+2. **Is there a new feature or product to build?** → Brainstorming first. Never skip to code.
+3. **Is the request vague?** → Plan mode. Ask clarifying questions before routing.
+4. **Does the task span multiple domains?** → List candidates, don't pick silently.
+5. **Is there an external repo to evaluate?** → Run ADVISOR.md protocol.
+
+---
+
+## Conflict Resolution
+
+When two skills could apply:
+1. Process skills (brainstorming, debugging) take priority over implementation skills
+2. State the candidates and ask: "This could be [A] or [B]. I recommend [A] because [reason]. Proceed?"
