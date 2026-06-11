@@ -7,3 +7,4 @@
 - [Feedback: Plan Mode First](feedback_plan_mode_first.md) — always enter plan mode on ANY request, ask maximum questions upfront, never assume, 100% alignment before execution
 - [User: Full Profile](user_profile.md) — background (Intuit/Carilion/UHG), 4 active tracks, blind spots, schedule, north star
 - [Feedback: Communication Style](feedback_communication.md) — bilingual, no jargon, show reasoning, no filler, CARE format, What→So What→Now What
+- [Feedback: Show Before/After](feedback_show_before_after.md) — always show before/after diffs when presenting plan or file changes; never make changes and immediately exit plan mode without showing what changed
