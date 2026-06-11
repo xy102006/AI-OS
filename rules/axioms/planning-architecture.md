@@ -32,8 +32,8 @@
 - Rewrite from scratch when targeted refactoring would fix the real problem
 
 **Examples:**
-- Magic Picks: don't design a microservices architecture before you know what the product actually does. Start monolith. Split when you understand the boundaries.
-- Space shooter: before adding M3 features, tidy the M2 code (clean up technical debt) — this makes M3 easier to add correctly.
+- In a new product: don't design a microservices architecture before you know what the product actually does. Start monolith. Split when you understand the domain boundaries.
+- In iterative development: before adding a new feature set, tidy the previous iteration's code — this makes the next iteration easier and safer.
 
 **Verification test:**
 Can you change any component of the system without changing the other components? If changing one thing requires changing many things — the architecture is coupled. Fix it.
@@ -69,8 +69,8 @@ Can you change any component of the system without changing the other components
 - Change the data model without understanding the migration cost
 
 **Examples:**
-- Magic Picks: data model question first — "What does an Image entity need? What does a Collection need? What does the relationship between User→Collection→Image look like?" Then API. Then UI.
-- Job search tool: "What does a JobApplication entity need? What's the state machine (applied → interview → offer → rejected)?" Define before building any UI.
+- In an image product: data model first — "What does an Image entity need? What does a Collection need? What is the User→Collection→Image relationship?" Then API. Then UI.
+- In a workflow tool: "What does a Task entity need? What's the state machine?" Define the model before building any UI.
 
 **Verification test:**
 For any system being designed: does a data model exist on paper (even rough)? Can you answer "where does X live?" for every piece of data the system needs? If not — model first.
@@ -106,7 +106,7 @@ For any system being designed: does a data model exist on paper (even rough)? Ca
 - Skip API versioning because "it's just internal"
 
 **Examples:**
-- Magic Picks: before building image fetch, define: `GET /images?category=string → { images: [{id, url, alt, category}], total: number }`. Agree on this. Then build both sides.
+- In a product with API-driven content: before building the data fetch, define: `GET /items?category=string → { items: [{id, url, metadata}], total: number }`. Agree on the contract. Then build both sides.
 
 **Verification test:**
 Before implementing any API endpoint: does a written contract exist (even a comment or doc) specifying request + response + errors? If a consumer was written against the contract, would it work with the implementation?

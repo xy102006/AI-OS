@@ -34,8 +34,8 @@ Tests written AFTER code test the code as written. Tests written BEFORE code def
 - Write giant test suites upfront — small, fast, targeted tests
 
 **Examples:**
-- Space shooter: before adding a new powerup, write a test that says "when player collects speed powerup, moveSpeed increases by 50%." Then implement.
-- Magic Picks API: before writing the image fetch function, write a test that says "given a category, returns at least 1 image URL." Then implement.
+- In a game: before adding a new powerup, write a test that says "when player collects speed powerup, moveSpeed increases by 50%." Then implement.
+- In a product with an API: before writing the data fetch function, write a test that says "given a category parameter, returns at least 1 result." Then implement.
 
 **Verification test:**
 Before starting any implementation: does a failing test exist that will turn green when the implementation is correct? If not — write the test first.
@@ -74,8 +74,8 @@ Before starting any implementation: does a failing test exist that will turn gre
 As a solo builder with limited time, every hour spent on speculative infrastructure is an hour not spent on validating the business. YAGNI protects the most scarce resource: time.
 
 **Examples:**
-- Magic Picks: don't build a user account system to "support future personalization" before validating that users want personalization at all.
-- Space shooter: don't build a level editor "so players can make their own levels" — no one has asked for this. Ship M3 first.
+- In a consumer product: don't build a user account system to "support future personalization" before validating that users want personalization at all.
+- In a game: don't build a level editor "so players can make their own levels" before any user has asked for it. Ship the core game first.
 
 **Verification test:**
 For every new piece of infrastructure or abstraction: "What is the specific current requirement this serves?" If the answer is "future flexibility" or "we might need this" — remove it.
@@ -115,7 +115,7 @@ For every new piece of infrastructure or abstraction: "What is the specific curr
 Long-lived branches accumulate hidden integration debt. The longer a branch lives, the harder the merge — and the harder it is to find where bugs were introduced. Short-lived branches keep the feedback loop tight.
 
 **Examples:**
-- Space shooter M3: don't work in a "m3-mobile" branch for 2 weeks. Slice mobile into: (1) touch input detection, (2) UI scaling, (3) control buttons — each merged to main within a day.
+- Mobile feature work: don't keep a "mobile" branch open for 2 weeks. Slice into vertical deliverables: (1) input detection, (2) UI scaling, (3) control adjustments — each merged to main within a day.
 
 **Verification test:**
 At any given time: are there any branches that are more than 2 days old? If yes — that's the merge backlog. Plan to resolve it before opening new work.
@@ -155,8 +155,8 @@ At any given time: are there any branches that are more than 2 days old? If yes 
 As a non-technical builder, every layer of unnecessary complexity costs disproportionately more: harder to explain to collaborators, harder to debug, harder to extend. Simple systems survive longer without a dedicated engineering team.
 
 **Examples:**
-- Magic Picks: one flat product table beats a polymorphic inheritance hierarchy, even if someone can argue the latter is "more extensible."
-- Space shooter: a simple state enum (PLAYING, PAUSED, GAME_OVER) beats a full state machine library unless there's a real requirement for the transitions the library enables.
+- In a product catalog: one flat product table beats a polymorphic inheritance hierarchy, even if someone argues the latter is "more extensible."
+- In a game: a simple state enum (PLAYING, PAUSED, GAME_OVER) beats a full state machine library unless there's a real requirement for the transitions the library enables.
 
 **Verification test:**
 For any piece of code or design: can you explain how it works to someone unfamiliar with it in 2 minutes? If not — it's probably more complex than it needs to be.
@@ -193,9 +193,9 @@ For any piece of code or design: can you explain how it works to someone unfamil
 - Skip profiling/measurement because "it's obvious where the problem is"
 
 **Examples:**
-- Magic Picks load time: before optimizing JavaScript bundle size, profile where actual time is spent. If 80% is the API call, optimizing JS is wasted effort.
-- Space shooter: before rewriting the rendering loop, use a profiler. The bottleneck might be in collision detection, not rendering.
-- Job search workflow: before automating cover letter writing, identify where the actual time goes. If it's researching companies, automate that first.
+- Web app load time: before optimizing JavaScript bundle size, profile where time is actually spent. If 80% of load time is the API call, optimizing JS is wasted effort.
+- In a game: before rewriting the rendering loop, use a profiler. The bottleneck might be in collision detection, not rendering.
+- In a workflow tool: before automating one step, identify where users spend the most time. Automate the real bottleneck first.
 
 **Verification test:**
 Before any optimization work: "Do we have profiling/measurement data showing this specific component is the bottleneck?" If not — measure first, optimize second.

@@ -21,6 +21,11 @@ Tracks delivery reliability per domain. Autonomy levels are earned through consi
 | writing | L1 | 0 | — | Initialized 2026-06-10. No prior writing deliveries tracked. |
 | analysis | L1 | 0 | — | Initialized 2026-06-10. No prior analysis deliveries tracked. |
 | planning | L1 | 0 | — | Initialized 2026-06-10. OS design plan was approved on first review. |
+| vp-product | L1 | 0 | — | Initialized 2026-06-11. Measured at orchestration layer on final VP output quality. |
+| vp-growth | L1 | 0 | — | Initialized 2026-06-11. Measured at orchestration layer on final VP output quality. |
+| vp-marketing | L1 | 0 | — | Initialized 2026-06-11. Measured at orchestration layer on final VP output quality. |
+| vp-bizdev | L1 | 0 | — | Initialized 2026-06-11. Measured at orchestration layer on final VP output quality. |
+| vp-engineering | L1 | 0 | — | Initialized 2026-06-11. Measured at orchestration layer on final VP output quality. |
 
 ---
 

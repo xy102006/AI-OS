@@ -2,7 +2,7 @@
 
 All axioms are in enriched format with: ID, Name, Domain, Criticality tier (C1-C4), Triggers when, What to do, What NOT to do, Examples, Verification test, Sources, Added date.
 
-**Total axioms:** 80 across 12 domains. Version 0.5.0.
+**Total axioms:** 131 across 18 domains. Version 0.6.0.
 
 ---
 
@@ -90,6 +90,57 @@ All axioms are in enriched format with: ID, Name, Domain, Criticality tier (C1-C
 | COM-001 | Lead with the answer (Pyramid Principle) | communication | C2 | communication.md |
 | COM-002 | Signal over volume | communication | C2 | communication.md |
 | COM-003 | Build shared understanding before broadcasting | communication | C3 | communication.md |
+| BBD1 | Clone before inventing | business-building | C1 | business-building.md |
+| BBD2 | The 4 market indicators test | business-building | C1 | business-building.md |
+| BBD3 | Willingness-to-pay validation before building | business-building | C1 | business-building.md |
+| BBD4 | Unit economics before channel | business-building | C1 | business-building.md |
+| BBD5 | The Grand Slam Offer | business-building | C2 | business-building.md |
+| BBD6 | The contrarian bet | business-building | C2 | business-building.md |
+| BBD7 | Idea maze over first-mover advantage | business-building | C2 | business-building.md |
+| BBD8 | Heads I win, tails I don't lose much | business-building | C3 | business-building.md |
+| BBD9 | Unsexy beats trendy | business-building | C3 | business-building.md |
+| BBD10 | Last mover advantage | business-building | C3 | business-building.md |
+| DES1 | Feedback required for every action | product-design | C1 | product-design.md |
+| DES2 | Error recovery designed in, not bolted on | product-design | C1 | product-design.md |
+| DES3 | Accessibility from day one | product-design | C1 | product-design.md |
+| DES4 | Visual hierarchy communicates priority | product-design | C2 | product-design.md |
+| DES5 | Spacing as communication | product-design | C2 | product-design.md |
+| DES6 | Color for meaning, not decoration | product-design | C2 | product-design.md |
+| DES7 | Recognition over recall | product-design | C3 | product-design.md |
+| DES8 | Progressive disclosure | product-design | C3 | product-design.md |
+| DES9 | Consistent patterns within the product | product-design | C3 | product-design.md |
+| DES10 | Minimum design = maximum communication | product-design | C4 | product-design.md |
+| GRW1 | Retention before acquisition | growth | C1 | growth.md |
+| GRW2 | Retention curve as PMF test | growth | C1 | growth.md |
+| GRW3 | Define north star before tactics | growth | C1 | growth.md |
+| GRW4 | Find and minimize time-to-magic-moment | growth | C2 | growth.md |
+| GRW5 | PMF survey before scaling | growth | C2 | growth.md |
+| GRW6 | Test each channel at minimum viable budget first | growth | C2 | growth.md |
+| GRW7 | Validate the full funnel | growth | C3 | growth.md |
+| GRW8 | Experiment with a declared hypothesis and end date | growth | C3 | growth.md |
+| MKT1 | Positioning before campaigns | marketing | C1 | marketing.md |
+| MKT2 | Permission before broadcast | marketing | C1 | marketing.md |
+| MKT3 | Specificity beats volume | marketing | C1 | marketing.md |
+| MKT4 | Headlines are half the work | marketing | C2 | marketing.md |
+| MKT5 | Build a personal monopoly | marketing | C2 | marketing.md |
+| MKT6 | Rate of revelation | marketing | C2 | marketing.md |
+| MKT7 | The Onliness Statement | marketing | C3 | marketing.md |
+| MKT8 | Create once, distribute many | marketing | C3 | marketing.md |
+| PRD-005 | Opportunity Solution Tree: map problems before solutions | product-building | C1 | product-building.md |
+| PRD-006 | Jobs to Be Done: hire or fire | product-building | C1 | product-building.md |
+| PRD-007 | The Product Operating Model | product-building | C2 | product-building.md |
+| PRD-008 | LNO: not all tasks are equal | product-building | C2 | product-building.md |
+| PRD-009 | Upstream thinking: problems solved before they happen | product-building | C3 | product-building.md |
+| PRD-010 | Discovery cadence: never go 2 weeks without user contact | product-building | C3 | product-building.md |
+| COM-004 | SCQA: Situation-Complication-Question-Answer | communication | C2 | communication.md |
+| COM-005 | Rate of revelation: the hook is not the point | communication | C2 | communication.md |
+| COM-006 | One big idea per piece | communication | C2 | communication.md |
+| COM-007 | CARE format for concise executive updates | communication | C3 | communication.md |
+| COM-008 | Write to one person, not an audience | communication | C3 | communication.md |
+| RES-004 | Continuous discovery: weekly touchpoints, not research phases | research-analysis | C1 | research-analysis.md |
+| RES-005 | The Mom Test: talk about their life, not your idea | research-analysis | C1 | research-analysis.md |
+| RES-006 | Customer development: discover before you build | research-analysis | C2 | research-analysis.md |
+| RES-007 | Jobs to Be Done in research: what are they hiring this for? | research-analysis | C2 | research-analysis.md |
 
 ---
 
@@ -131,9 +182,66 @@ All axioms are in enriched format with: ID, Name, Domain, Criticality tier (C1-C
 | Performance optimization | ENG-008 (bottleneck first) |
 | Shipping / launching | SHP-001, SHP-002, DEV3 |
 | Market research / validation | RES-001, RES-002, RES-003 |
+| New business / idea evaluation | BBD1, BBD2, BBD3, BBD4 (all C1 first) |
+| Market selection / ICP | BBD2, BBD7 |
+| Pricing / offer design | BBD3, BBD5 |
+| Competitive strategy | BBD6, BBD7, BBD10 |
+| Risk / investment decision | BBD8, BBD9 |
+| Business model evaluation | BBD4, BBD9 |
 | Writing for Xiaozhe | COM-001, COM-002 |
 | Exec communication | COM-001, COM-002, COM-003 |
 | Code complexity review | ENG-003, ENG-007 |
+| UI / interaction design | DES1, DES2, DES3 (C1 always), DES4, DES5, DES6 |
+| Accessibility review | DES3, DES6, DES7 |
+| Visual design / layout | DES4, DES5, DES10 |
+| Color system | DES6 |
+| Complex feature / advanced UI | DES8, DES7 |
+| Design system / consistency | DES9, DES10 |
+| Growth / retention question | GRW1, GRW2, GRW3 (always first) |
+| PMF assessment | GRW2, GRW5 |
+| Acquisition / channel planning | GRW1, GRW6, GRW3 |
+| Onboarding / activation | GRW4, GRW7 |
+| Growth experiment / A/B test | GRW8, GRW7 |
+| Scaling decision | GRW2, GRW5, GRW3 |
+| Marketing strategy / launch | MKT1, MKT2, MKT3 (all C1 first) |
+| Content strategy | MKT3, MKT5, MKT6 |
+| Copywriting / ad creative | MKT4 (headline always), MKT3 |
+| Brand differentiation | MKT1, MKT7 |
+| Personal brand / creator strategy | MKT5, MKT6, MKT3 |
+| Content production planning | MKT6, MKT8 |
+| Email / newsletter | MKT2, MKT4, MKT3 |
+| Content distribution | MKT8, MKT6 |
+| Product discovery / user research | RES-004, RES-005, PRD-005, PRD-006 |
+| User interview design | RES-005 (Mom Test always), RES-007 (JTBD framing) |
+| Customer development / go-to-market | RES-006, PRD-006 |
+| Product prioritization | PRD-008 (LNO), PRD-004 (RICE) |
+| Product roadmap / feature decision | PRD-005 (OST), PRD-007 (operating model) |
+| Executive communication / stakeholder email | COM-001, COM-004 (SCQA), COM-007 (CARE) |
+| Content hook / social media writing | COM-005 (rate of revelation), COM-006 (one big idea) |
+| Audience writing / newsletter | COM-008 (write to one person), COM-005, COM-006 |
+| Upstream problem prevention | PRD-009, PRD-002 |
+| Discovery cadence check | PRD-010, RES-004 |
+
+---
+
+## Axiom Boundary Rules
+
+When a task could route to multiple axiom files, use these boundaries:
+
+| Task type | Primary file | NOT these files |
+|---|---|---|
+| Should we enter this market / is this the right business? | business-building.md | research-analysis.md, product-building.md |
+| How do we build this product feature? | product-building.md | business-building.md |
+| How do we acquire and retain users? | growth.md | business-building.md |
+| Clone what works before inventing (business entry) | business-building.md (BBD1 — canonical) | research-analysis.md |
+| Clone as research methodology (how to structure research) | research-analysis.md (RES-003 — research angle) | business-building.md |
+| Should we build, buy, or integrate this capability? | vp-engineering sub-skill 2 | research-analysis.md |
+| How should the user experience be constructed? | product-design.md | product-building.md |
+| Who is the customer and what do they need? | product-building.md (PRD-006 JTBD) | research-analysis.md |
+| What messages resonate with our audience? | marketing.md | communication.md |
+| How do we write for executive stakeholders? | communication.md (COM-001, COM-004, COM-007) | marketing.md |
+| PMF and retention signal? | growth.md (GRW1-3) | research-analysis.md |
+| User interview methodology | research-analysis.md (RES-005 Mom Test) | product-building.md |
 
 ---
 
@@ -144,9 +252,15 @@ All axioms are in enriched format with: ID, Name, Domain, Criticality tier (C1-C
 - **Shreyas Doshi** — PRD-002, PRD-004, COM-001, COM-002, COM-003
 - **Lenny Rachitsky** — PRD-004, COM-002
 - **Ryan Singer / Basecamp** — PRD-002
-- **Alex Hormozi** — PRD-003, SHP-002
-- **Sam Parr & Shaan Puri** — PRD-003, RES-003, SHP-002
-- **Mohnish Pabrai** — RES-003
+- **Alex Hormozi** — PRD-003, SHP-002, BBD2, BBD5
+- **Sam Parr & Shaan Puri** — PRD-003, RES-003, SHP-002, BBD7, BBD9
+- **Mohnish Pabrai** — RES-003, BBD1, BBD8
+- **Peter Thiel** — BBD6, BBD10
+- **Rob Fitzpatrick** — BBD3
+- **Reid Hoffman** — BBD4
+- **David Skok** — BBD4
+- **Madhavan Ramanujam** — BBD3
+- **Balaji Srinivasan** — BBD7
 
 **Engineering**
 - **Kent Beck** — ENG-002, ENG-003, ENG-004, TST-001, TST-003, TST4, TST6
@@ -159,7 +273,7 @@ All axioms are in enriched format with: ID, Name, Domain, Criticality tier (C1-C
 **Frontend**
 - **Kent C. Dodds (epicweb.dev)** — FE7, TST4, TST5, TST7
 - **Addy Osmani (Google)** — FE2, FE3, FE6
-- **Adam Wathan & Steve Schoger (Refactoring UI)** — FE10
+- **Adam Wathan & Steve Schoger (Refactoring UI)** — FE10, DES4, DES5, DES6
 - **Chrome DevTools / web.dev** — FE2, FE3, FE8
 
 **Security**
@@ -188,3 +302,40 @@ All axioms are in enriched format with: ID, Name, Domain, Criticality tier (C1-C
 - **Google Testing Blog** — TST6, TST7
 - **Barbara Minto** — COM-001
 - **context-infrastructure (grapeot)** — ENG-005, ENG-006, ENG-007, ENG-008
+
+**Growth**
+- **Alex Schultz (Meta VP Growth)** — GRW1, GRW2, GRW3
+- **Sean Ellis** — GRW5
+- **Andrew Chen (a16z)** — GRW4, GRW6
+- **Brian Balfour (Reforge)** — GRW6, GRW7
+- **Eric Ries** — GRW8
+
+**Marketing**
+- **April Dunford** — MKT1, MKT7
+- **Seth Godin** — MKT2, MKT3
+- **Ann Handley** — MKT3, MKT8
+- **David Ogilvy** — MKT4
+- **David Perell** — MKT5, MKT6
+- **Nicolas Cole** — MKT6, MKT8
+- **Marty Neumeier** — MKT7
+
+**Product Discovery / Research Methodology**
+- **Teresa Torres (Continuous Discovery Habits)** — PRD-005 (OST), PRD-010, RES-004
+- **Clayton Christensen / Tony Ulwick / Bob Moesta** — PRD-006 (JTBD), RES-007
+- **Rob Fitzpatrick (The Mom Test)** — BBD3, RES-005
+- **Steve Blank (Four Steps to the Epiphany)** — RES-006
+- **Dan Heath (Upstream)** — PRD-009
+- **Ryan Singer / Basecamp (Shape Up)** — PRD-002
+
+**Communication / Writing**
+- **Nicolas Cole (Ship 30 for 30)** — COM-005, COM-006, MKT6
+- **David Perell (Write of Passage)** — MKT5, COM-006
+- **Ryan Holiday** — COM-005 (ref)
+- **Morning Brew** — COM-008
+
+**Product Design**
+- **Don Norman (The Design of Everyday Things)** — DES1, DES2, DES3, DES8
+- **Adam Wathan & Steve Schoger (Refactoring UI)** — DES4, DES5, DES6
+- **Dieter Rams (10 Principles of Good Design)** — DES10
+- **Nielsen Norman Group** — DES1, DES2, DES7, DES8, DES9
+- **WCAG 2.1 / W3C** — DES3, DES6

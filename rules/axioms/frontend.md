@@ -66,8 +66,8 @@ For any page: "What is the acceptable staleness of this data, and does the rende
 - Optimize only after users complain — LCP is measured from first paint
 
 **Examples:**
-- Magic Picks: the product image grid above the fold must be preloaded, not lazy-loaded
-- Space shooter: the game canvas background image must load before the game starts
+- In an image-heavy product: the image grid above the fold must be preloaded, not lazy-loaded
+- In a game or interactive app: the primary canvas asset must load before the interactive element starts
 
 **Verification test:**
 Run Lighthouse on the page. Is LCP ≤ 2.5s? Is the LCP element identified in the report? Is it being preloaded or statically referenced?

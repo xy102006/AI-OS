@@ -8,3 +8,5 @@
 - [User: Full Profile](user_profile.md) — background (Intuit/Carilion/UHG), 4 active tracks, blind spots, schedule, north star
 - [Feedback: Communication Style](feedback_communication.md) — bilingual, no jargon, show reasoning, no filler, CARE format, What→So What→Now What
 - [Feedback: Show Before/After](feedback_show_before_after.md) — always show before/after diffs when presenting plan or file changes; never make changes and immediately exit plan mode without showing what changed
+- [Feedback: Chief of Staff Behavior](feedback_chief_of_staff.md) — Research-backed CoS principles from Gwynne Shotwell/SpaceX + HBR + McKinsey; translation is the core function (vision → goal → plan); Musk's 5-step algorithm; anti-pattern catalog; VP coordination protocol
+- [Feedback: Knowledge Hygiene](feedback_knowledge_hygiene.md) — project insights must be abstracted to universal principles before entering axiom files; never write active project names into rules/axioms/

@@ -31,8 +31,8 @@ Testing Trophy from bottom to top (invest from middle outward):
 - Skip integration tests because "they're slower" — they're slower AND more reliable
 
 **Examples:**
-- Space shooter: unit test for score calculation (pure math), integration test for "enemy killed → score updates → HUD shows new score," E2E for "start game → kill enemies → reach win condition → see victory screen."
-- Magic Picks: integration test for "given category param → API called → images returned → rendered in grid." Not a unit test per image component, not E2E for every category.
+- In a game: unit test for a pure math function like score calculation; integration test for "player kills enemy → score updates → HUD reflects new value"; E2E for "start game → reach win condition → see victory screen."
+- In a product with API-driven content: integration test for "given category param → API called → items returned → rendered in grid." Not a unit test per component, not E2E for every category.
 
 **Verification test:**
 Is the majority of test investment in integration tests? Are E2E tests limited to 2–3 critical paths? Are unit tests reserved for complex logic, not for simple pass-throughs?
@@ -68,8 +68,8 @@ Is the majority of test investment in integration tests? Are E2E tests limited t
 - Assume automated tests caught everything — they only test what they were programmed to test
 
 **Examples:**
-- Magic Picks exploratory charter: "Explore image purchase flow using incomplete payment information to find error handling gaps."
-- Space shooter exploratory charter: "Explore boss fight using maximum bullet spray to find hitbox/collision edge cases."
+- Exploratory charter for an e-commerce product: "Explore purchase flow using incomplete payment information to find error handling gaps."
+- Exploratory charter for an action game: "Explore combat mechanics using maximum simultaneous inputs to find hitbox/collision edge cases."
 
 **Verification test:**
 After testing: can you answer "what interesting thing did I discover that I wasn't looking for?" If the answer is "nothing," the testing was likely surface-level.
@@ -296,9 +296,9 @@ For each mock in this test: "Is this something outside my system boundary?" If n
 5. Document findings: not just pass/fail, but "I explored X and discovered Y"
 
 **Examples of charters:**
-- "Explore Magic Picks purchase flow using incomplete payment info to find error handling gaps"
+- "Explore the purchase flow using incomplete payment info to find error handling gaps"
 - "Explore user registration using duplicate email addresses to find auth edge cases"
-- "Explore Space Shooter mobile controls using rapid multi-touch to find hitbox edge cases"
+- "Explore mobile touch controls using rapid multi-touch to find hitbox edge cases"
 
 **Verification test:**
 "After this release, can I answer: 'What interesting thing did I discover that I wasn't looking for?'" If the answer is "nothing" — the exploration was surface-level.

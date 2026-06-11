@@ -11,6 +11,52 @@ Before doing anything else in a new session:
 5. Load `rules/skills/ROUTING.md` — task-to-skill mapping
 6. Load `rules/axioms/INDEX.md` — check relevant axioms for this domain
 7. Check `~/.claude/agents/` — spawnable domain agents available in this session
+7b. Load `rules/AGENT_PRINCIPLES.md` — 13 universal agent principles (AGP-001–AGP-013)
+
+---
+
+## AI Company Operating System (ACOS) — Minimum Viable Org
+
+```
+Xiaozhe (CEO)
+    │
+    └── orchestration (Chief of Staff — routes, synthesizes, coordinates)
+         │
+         ├── vp-product     (Opus) ← discovery, outcome roadmap, JTBD
+         ├── vp-growth      (Opus) ← PMF validation, magic moment, experiments
+         ├── vp-marketing   (Opus) ← cold email, LinkedIn, exec comms
+         ├── vp-bizdev      (Opus) ← market validation, WTP, competitive positioning
+         └── vp-engineering (Opus) ← feasibility, build-vs-buy; spawns coordinator for execution
+              └── coordinator → domain agents (backend, frontend, security, devops, data, qa)
+```
+
+**CEO-to-VP request routing:**
+
+| Request type | VP(s) to invoke | Notes |
+|---|---|---|
+| Product vision, roadmap, feature idea | vp-product | |
+| User research, discovery, JTBD | vp-product | |
+| PMF signal, retention, activation | vp-growth | |
+| User acquisition channel, experiment | vp-growth | |
+| Cold email, LinkedIn post, social copy | vp-marketing | |
+| Executive email, stakeholder comms | vp-marketing | |
+| Market opportunity, new business idea | vp-bizdev | |
+| Pricing model, competitive landscape | vp-bizdev | |
+| Technical feasibility of a feature | vp-engineering | |
+| Build vs. buy vs. integrate | vp-engineering | |
+| Feature with technical + product dimension | vp-product + vp-engineering (parallel) | |
+| Product launch / go-to-market | vp-product + vp-growth + vp-marketing | |
+| New product idea (business + technical) | vp-bizdev + vp-product + vp-engineering | |
+
+**vp-engineering peer status:** vp-engineering participates in ALL cross-VP decisions with a technical dimension — as a peer, not a downstream executor. Technical feasibility input must be delivered BEFORE a build commitment is made.
+
+**Every VP agent loads ACOS at session start:**
+- `rules/AGENT_PRINCIPLES.md` — 13 universal principles
+- `rules/company/OPERATING_PRINCIPLES.md` — 10 company principles
+- `rules/company/DECISION_MATRIX.md` — CEO vs VP decision authority
+- `rules/company/REPORTING_PROTOCOL.md` — VP output format
+- `rules/company/DEBATE_PROTOCOL.md` — cross-VP decision process
+- `contexts/company/DECISION_LOG.md` — settled decisions (don't relitigate)
 
 ---
 
@@ -100,6 +146,42 @@ These are actual Claude Code native subagents — spawnable via the Agent tool.
 
 ---
 
+## VP Spawnable Agents (`~/.claude/agents/`)
+
+All VP agents: model `claude-opus-4-8`, `permissionMode: default`. Each loads ACOS at session start.
+
+### vp-product
+**When:** Product roadmap, user discovery, feature prioritization, JTBD framing, discovery cadence check  
+**Sub-skills:** Continuous Product Discovery (Torres OST + JTBD) · Outcome-Based Roadmap (Cagan LNO)  
+**Tools:** WebSearch, Read, WebFetch, Agent  
+**File:** `~/.claude/agents/vp-product.md` | Ref: `rules/agents/vp-product.md`
+
+### vp-growth
+**When:** PMF validation, retention analysis, magic moment identification, activation design, growth experiments  
+**Sub-skills:** PMF Validation (Schultz/Ellis) · Magic Moment + Activation (Chen/Balfour) · Experiment Design (Ries/Blank)  
+**Tools:** WebSearch, Read, WebFetch, Agent  
+**File:** `~/.claude/agents/vp-growth.md` | Ref: `rules/agents/vp-growth.md`
+
+### vp-marketing
+**When:** Cold email, nurture sequences, LinkedIn posts, social copy, executive/stakeholder email  
+**Sub-skills:** Cold + Nurture Email (Sethi/Wiebe/Ogilvy) · LinkedIn/Social Short-Form (Cole/Perell) · Executive Email (Minto/Pyramid)  
+**Tools:** WebSearch, Read, **Write**, WebFetch, Agent (Write needed for draft output)  
+**File:** `~/.claude/agents/vp-marketing.md` | Ref: `rules/agents/vp-marketing.md`
+
+### vp-bizdev
+**When:** Market opportunity evaluation, willingness-to-pay validation, competitive positioning, new business ideas  
+**Sub-skills:** Market Validation (Pabrai/Hormozi/Parr+Puri) · WTP Validation (Fitzpatrick/Ramanujam)  
+**Tools:** WebSearch, Read, WebFetch, Agent  
+**File:** `~/.claude/agents/vp-bizdev.md` | Ref: `rules/agents/vp-bizdev.md`
+
+### vp-engineering
+**When:** Technical feasibility assessment, build-vs-buy evaluation, pre-decision architecture input, cross-VP debates with technical dimension  
+**Sub-skills:** Feasibility + Complexity Assessment · Build vs. Buy vs. Integrate  
+**Tools:** WebSearch, Read, **Bash**, WebFetch, Agent (Bash for gh/ls/grep in feasibility work)  
+**File:** `~/.claude/agents/vp-engineering.md` | Ref: `rules/agents/vp-engineering.md`
+
+---
+
 ## Session-Level Agent Roster (non-spawnable)
 
 These agents do not have `.claude/agents/` definitions — they are behavioral modes invoked contextually.
@@ -127,7 +209,22 @@ These agents do not have `.claude/agents/` definitions — they are behavioral m
 
 ## Task Routing
 
-### Single-domain tasks
+### VP-layer tasks (strategy, business, marketing, growth, feasibility)
+| Task | VP Agent |
+|------|----------|
+| Product vision, roadmap, feature priority | vp-product |
+| User discovery, JTBD interviews, OST | vp-product |
+| PMF signal, retention curve, activation | vp-growth |
+| Magic moment, experiment design | vp-growth |
+| Cold email, nurture sequence drafts | vp-marketing |
+| LinkedIn post, social copy | vp-marketing |
+| Executive email, stakeholder comms | vp-marketing |
+| Market opportunity, new business idea | vp-bizdev |
+| WTP validation, competitive positioning | vp-bizdev |
+| Technical feasibility of any feature | vp-engineering |
+| Build vs. buy vs. integrate | vp-engineering |
+
+### Engineering-layer tasks (implementation, quality, infrastructure)
 | Task | Agent |
 |------|-------|
 | Backend API, service design | backend-architect |

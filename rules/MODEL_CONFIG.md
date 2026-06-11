@@ -31,6 +31,22 @@ When spawning sub-agents or using tools within a task:
 - Implementation/coding/testing → claude-sonnet-4-6
 - Lookups/search/documentation/formatting → claude-haiku-4-5-20251001
 
+## VP Layer Tier Assignment (v0.6.0)
+
+All 5 peer VP agents always run at TIER_HIGH (claude-opus-4-8). VP-level work involves strategy, judgment, and synthesis — not routine execution.
+
+| Agent | Tier | Reason |
+|---|---|---|
+| vp-product | TIER_HIGH (always) | Strategy, discovery synthesis, roadmap judgment |
+| vp-growth | TIER_HIGH (always) | PMF assessment, growth model judgment |
+| vp-marketing | TIER_HIGH (always) | Positioning, copy quality, message judgment |
+| vp-bizdev | TIER_HIGH (always) | Market opportunity assessment, deal judgment |
+| vp-engineering | TIER_HIGH (always) | Technical strategy, feasibility, build-vs-buy |
+
+**IC agents (product-manager, growth-analyst, brand-manager, etc.) are deferred to v0.7.0+.** Build VP layer first, validate impact with real work, then decide which ICs to add based on which VPs are getting the most use.
+
+---
+
 ## Provider Switch: Claude Code → OpenCode
 
 When switching from Claude Code to OpenCode, update ONLY this file plus the `.claude/agents/*.md` frontmatter model fields:

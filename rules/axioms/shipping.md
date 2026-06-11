@@ -65,8 +65,8 @@ Is any feature currently on a branch more than 2 days old? If yes — is it behi
 - Treat launch as an end state — launch is a beginning, not a finish line
 
 **Examples:**
-- Magic Picks: ship the current version with 3 categories. Watch how users interact. Before adding categories 4–10, find out why they did or didn't buy with categories 1–3.
-- Newsletter: ship the first issue before the "perfect format" is figured out. Send to 5 people. Read the responses. Adjust.
+- In a content product: ship with a minimal set of categories. Watch how users interact. Before expanding, find out what drove or blocked engagement with the initial set.
+- In a newsletter or content series: ship the first issue before the "perfect format" is figured out. Send to a small audience. Read the responses. Adjust.
 
 **Verification test:**
 Before any launch: "What is the one thing we're trying to learn from this ship?" If there's no learning objective — add one. "Ship and see what happens" is not a learning objective.

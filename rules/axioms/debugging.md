@@ -8,7 +8,7 @@
 **Domain:** engineering/debugging  
 **Added:** 2026-06-10  
 **Last validated:** 2026-06-10  
-**Source:** Space shooter project (session 2024), distilled from player invincibility bug; validated against mobile build debugging failures  
+**Source:** Distilled from a game project debugging case (player invincibility bug); validated against mobile build debugging failures; complements ENG-005 and ENG-006  
 
 ---
 
@@ -44,8 +44,8 @@ Verify API contracts (argument order, callback signatures) before assuming they 
 
 **Examples:**
 
-*Space shooter — player invincibility bug (the canonical case):*  
-Player was getting invincibility removed on every bullet hit. Multiple respawn and i-frame fixes were applied. Root cause discovered via stack trace: `collideSpriteVsGroup → CollisionManager.js:17 → disableBody(player)`. The trace made it unambiguous in seconds. All prior fixes were addressing symptoms.
+*Game engine — player state bug (canonical case):*  
+Player invincibility was being removed on every bullet hit. Multiple respawn and i-frame fixes were applied. Root cause discovered via stack trace: `collideSpriteVsGroup → CollisionManager.js:17 → disableBody(player)`. The trace made it unambiguous in seconds. All prior fixes were addressing symptoms.
 
 *Mobile build — behavioral divergence:*  
 Mobile build exhibited different behavior from desktop. Instead of reading code and guessing environmental differences, the correct first step was: add try-catch around the suspected divergence point, trigger the mobile-specific code path, get a trace. Skipping this led to multiple failed fixes.
@@ -86,8 +86,8 @@ After applying a fix: can you re-trigger the original failure condition? If yes 
 ENG-001 says "get causal evidence before writing any fix." ENG-005 says "define the destination before running." Both are required for systematic debugging. ENG-001 prevents guessing the mechanism; ENG-005 prevents optimizing toward the wrong goal.
 
 **Examples:**
-- Space shooter: instead of "why isn't the enemy spawning?" ask "what does correct enemy spawning look like? What must be true in the update loop for that to happen? Where does the actual execution diverge?"
-- Magic Picks API: instead of "why doesn't the image load?" ask "what does a successful image load response look like? What must be true in the fetch call for that response to arrive?"
+- In a game: instead of "why isn't the enemy spawning?" ask "what does correct enemy spawning look like? What must be true in the update loop for that to happen? Where does the actual execution diverge?"
+- In an API integration: instead of "why doesn't the data load?" ask "what does a successful response look like? What must be true in the fetch call for that response to arrive?"
 
 **Verification test:**
 Before writing a fix: can you describe the desired end state in one sentence without reference to the current broken behavior? If not — define the destination first.
