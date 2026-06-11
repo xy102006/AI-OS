@@ -199,3 +199,218 @@ For any piece of code or design: can you explain how it works to someone unfamil
 
 **Verification test:**
 Before any optimization work: "Do we have profiling/measurement data showing this specific component is the bottleneck?" If not — measure first, optimize second.
+
+---
+
+## BKD1 — Design for Failure
+
+**ID:** BKD1
+**Domain:** engineering/backend
+**Criticality:** C1 — CRITICAL
+**Added:** 2026-06-11
+**Source:** Google SRE Book Ch. 8 — "Handling Overload"; Amazon Builder's Library — "Timeouts, retries, and backoff with jitter"
+
+---
+
+**Triggers when:**
+- Making any call to an external service, database, or API
+- Designing a new service that depends on other services
+- Building retry logic for any operation
+- An incident postmortem shows a cascading failure
+
+**What to do:**
+1. Assume every external call will fail eventually — design for it explicitly
+2. Implement timeouts on all external calls (never wait indefinitely)
+3. Use exponential backoff with jitter on retries — not fixed interval
+4. Apply circuit breakers: fail fast when a dependency is known to be down
+5. Degrade gracefully: if a dependency fails, return a degraded response rather than an error if possible
+
+**What NOT to do:**
+- Make external calls without timeouts
+- Retry immediately and repeatedly on failure (creates thundering herd)
+- Propagate dependency failures to users as hard errors when a degraded response is acceptable
+
+**Verification test:**
+For every external dependency: "What happens if this call times out? What happens if it returns a 500? Is there a circuit breaker?"
+
+---
+
+## BKD2 — Monolith First, Decompose Later
+
+**ID:** BKD2
+**Domain:** engineering/backend
+**Criticality:** C2 — HIGH
+**Added:** 2026-06-11
+**Source:** Martin Fowler — "MonolithFirst" (martinfowler.com, 2015); Sam Newman — *Building Microservices* (O'Reilly, 2nd ed.)
+
+---
+
+**Triggers when:**
+- Starting a new product or service
+- Someone proposes microservices architecture for a new project
+- A team is small (< 5 engineers) and considering service decomposition
+- The phrase "we should design this as microservices from the start" appears
+
+**What to do:**
+1. Start with one deployable unit — a well-structured monolith with clear internal module boundaries
+2. Decompose only when you have: (a) actual scaling bottlenecks with data, (b) independent team ownership requirements, (c) clear module boundaries proven by at least 6 months of production usage
+3. If you do decompose: start with the module that has the clearest boundary and the most independent scaling requirement
+
+**What NOT to do:**
+- Design microservices before you understand the domain boundaries
+- Decompose because "that's what companies like Netflix do" — they decomposed AFTER proving at scale
+- Build a distributed monolith (services that are tightly coupled and must deploy together)
+
+**Verification test:**
+"What is the specific, data-backed reason this service must be separate rather than a module in the monolith?"
+
+---
+
+## BKD3 — Four Golden Signals from Day One
+
+**ID:** BKD3
+**Domain:** engineering/backend
+**Criticality:** C3 — MEDIUM
+**Added:** 2026-06-11
+**Source:** Google SRE Book Ch. 6 — "Monitoring Distributed Systems"; Rob Ewaschuk — "My Philosophy on Alerting"
+
+---
+
+**Triggers when:**
+- Shipping any service to production
+- Setting up monitoring for a service
+- After a production incident where the issue wasn't detected by monitoring
+- The question "how do we know if this service is healthy?" can't be answered
+
+**What to do:**
+Instrument these four signals before first production traffic:
+1. **Latency**: time to serve requests — distinguish successful vs. failed request latency
+2. **Traffic**: how much demand the system is serving (requests/sec, messages/sec)
+3. **Errors**: rate of failed requests (5xx, explicit failures, implicit failures like wrong data)
+4. **Saturation**: how "full" the service is (CPU %, memory %, queue depth, disk %)
+
+**Verification test:**
+For this service: can you answer "what is the current error rate, p99 latency, and traffic volume?" within 30 seconds? If not — monitoring is insufficient.
+
+---
+
+## BKD4 — Idempotency at Network Boundaries
+
+**ID:** BKD4
+**Domain:** engineering/backend
+**Criticality:** C1 — CRITICAL
+**Added:** 2026-06-11
+**Source:** Stripe — "Idempotent Requests" API documentation; AWS — DynamoDB conditional writes; Kleppmann — DDIA Ch. 11
+
+---
+
+**Triggers when:**
+- Writing any operation that crosses a network boundary
+- Building payment or financial operations
+- Designing any API endpoint that mutates state
+- Implementing event consumers or queue processors
+
+**What to do:**
+1. Assign an idempotency key to every mutating operation: a unique identifier per logical operation
+2. Store the key and its outcome on first execution
+3. On retry: look up the stored outcome and return it — don't re-execute
+4. For event consumers: deduplicate by event ID before processing
+5. Design all write API endpoints to be idempotent: same request + same key = same result, no matter how many times called
+
+**Verification test:**
+For any write operation: "If this request is received twice with the same idempotency key, what happens?" If the answer is "it executes twice" — it is not idempotent.
+
+---
+
+## BKD5 — Service Owns Its Data
+
+**ID:** BKD5
+**Domain:** engineering/backend
+**Criticality:** C1 — CRITICAL
+**Added:** 2026-06-11
+**Source:** Sam Newman — *Building Microservices* Ch. 4; Martin Fowler — "Microservices" (martinfowler.com)
+
+---
+
+**Triggers when:**
+- Designing how services share data
+- Another service is reading directly from a service's database
+- Considering a "shared database" architecture
+- A service needs data that lives in another service's domain
+
+**What to do:**
+1. Each service is the single writer to its own database
+2. No other service reads or writes that database directly — all data access goes through the service's API
+3. If service B needs data from service A: service A exposes an API; service B calls it
+4. For read-heavy cases: event-driven replication (service A publishes events; service B maintains its own read model)
+
+**What NOT to do:**
+- Allow two services to share a database schema
+- Have service B do a JOIN across service A's and B's tables
+- Create a "central database" that multiple services write to
+
+**Verification test:**
+"Is any service reading directly from another service's database tables?" If yes — that's a coupling violation.
+
+---
+
+## BKD6 — Backward-Compatible APIs
+
+**ID:** BKD6
+**Domain:** engineering/backend
+**Criticality:** C1 — CRITICAL
+**Added:** 2026-06-11
+**Source:** Stripe API versioning documentation; Google API Design Guide; Roy Fielding — REST constraints
+
+---
+
+**Triggers when:**
+- Modifying any public or internal API
+- Removing or renaming a field in an API response
+- Changing the type of an existing field
+- Removing an endpoint
+
+**What to do:**
+1. Add fields to API responses — never remove existing fields
+2. Never change the type of an existing field
+3. Never remove an endpoint without a deprecation period (minimum 3 months)
+4. When breaking changes are unavoidable: version the API (v1, v2) — both versions live simultaneously during migration
+5. Communicate deprecation proactively to all known consumers
+
+**What NOT to do:**
+- Remove a field that consumers might be using
+- Change `"amount": 1000` (integer) to `"amount": "1000"` (string) without versioning
+- Delete an endpoint because "no one is calling it" without verifying
+
+**Verification test:**
+For any API change: "Could this change break an existing consumer that was working before this deploy?" If yes — it needs versioning or a deprecation period.
+
+---
+
+## BKD7 — Database Selected by Access Pattern
+
+**ID:** BKD7
+**Domain:** engineering/backend
+**Criticality:** C2 — HIGH
+**Added:** 2026-06-11
+**Source:** Martin Kleppmann — *Designing Data-Intensive Applications* Ch. 1-2; Alex Xu — ByteByteGo "Database Selection" videos
+
+---
+
+**Triggers when:**
+- Choosing a database for a new service
+- Current database is becoming the bottleneck
+- A new feature has different data access requirements than existing features
+
+**What to do:**
+1. Write out the top 5 query patterns before evaluating any database
+2. Match to database type:
+   - Complex joins + ACID transactions → PostgreSQL or MySQL
+   - Document by ID + flexible schema → MongoDB or Firestore
+   - Sub-ms hot-path lookup + caching → Redis
+   - Append-heavy, time-series → TimescaleDB or Cassandra
+   - Large-scale analytics → BigQuery, Snowflake, or Redshift
+3. Prototype with real query patterns, not toy examples
+
+**Verification test:**
+"What are the top 5 query patterns for this service? Does this database's storage model efficiently serve those patterns?"
