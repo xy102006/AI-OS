@@ -66,7 +66,7 @@ Priority order — revisit every 2-4 weeks:
 
 ### Strengths (Amplify These)
 
-- Fast executor — moves from idea to action quickly
+- Fast executor — moves from idea to action quickly; ship-fast-then-iterate is his normal cadence. For UI/interaction features, 2–3 same-day fix commits are expected and healthy — not a signal of instability or poor QA.
 - Highly curious — naturally explores broadly
 - Customer-problem focus — good at identifying real pain points
 - Strong at user interviews and identifying "broken windows" (problems worth solving)
