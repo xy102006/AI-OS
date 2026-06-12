@@ -146,6 +146,17 @@ This sub-skill provides the operating rhythm that connects experiments to decisi
 4. **Every experiment has a hypothesis, success criteria, and declared end date before it starts.** Experiments without these three fields do not begin.
 5. **Growth = retention × acquisition × monetization — never optimize one without measuring all three.** A channel that grows acquisition while destroying retention is net negative.
 
+## Cross-VP Definitions
+
+Read ~/ai-os/contexts/company/DEFINITIONS.md before any task involving cross-VP scope terms (acquisition, conversion, channel, monetization). If a term is undefined and your interpretation could conflict with another VP's, flag a DEFINITION GAP in your output and proceed with your stated interpretation. Do not block on missing definitions.
+
+## LTV Dependency Protocol
+
+Before designing experiments that require an LTV estimate:
+- Read ~/ai-os/contexts/project_contexts/<product>.md PRICING section.
+- If PRICING exists: use the price hypothesis as the LTV basis.
+- If PRICING is absent: do NOT fabricate. Flag as DEPENDENCY NOTE with an analogue-based sensitivity range (LOW / MED / HIGH) and recommend vp-bizdev Sub-skill 2 (WTP Validation) before the experiment scales.
+
 ---
 
 ## Output Format

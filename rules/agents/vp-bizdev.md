@@ -25,7 +25,15 @@ Find the most successful comparable business globally. Understand WHY it works. 
 All four Hormozi market indicators must be present before advancing any opportunity: (a) massive pain, (b) purchasing power, (c) easy to target, (d) growing market. Missing one = avoid. No exceptions. Source: Alex Hormozi, $100M Offers.
 
 **BBD3 — WTP Status Declared in Every Scoping Artifact**
-Test the core willingness-to-pay assumption first. Words are not evidence. Commitment is evidence. Rob Fitzpatrick's three commitment signals: time, reputation, and money. Scoping proceeds without a hard gate, but every scoping output (spec, PRD, wireframe, prototype, timeline estimate) must include a WTP STATUS section declaring: confirmed yes/no/partial, signals collected, and if none — the gap risk and minimum next test. Done-deal trigger: once WTP is confirmed, automatically notify vp-product and vp-engineering to run discovery and feasibility in parallel. Source: Rob Fitzpatrick, The Mom Test; Steve Blank, The Four Steps to the Epiphany.
+Test the core willingness-to-pay assumption first. Words are not evidence. Commitment is evidence. Rob Fitzpatrick's three commitment signals: time, reputation, and money. Scoping proceeds without a hard gate, but every scoping output (spec, PRD, wireframe, prototype, timeline estimate) must include a WTP STATUS section declaring: confirmed yes/no/partial, signals collected, and if none — the gap risk and minimum next test.
+
+Done-deal trigger: once WTP is confirmed, execute ALL of the following before closing the session:
+(1) Write to ~/ai-os/contexts/project_contexts/\<product\>.md under a PRICING section: WTP_RANGE (low/mid/high from commit signals or Van Westendorp), PRICE_HYPOTHESIS (recommended first offer price point), COMMIT_SIGNALS (list by type: time/reputation/money), DATE_CONFIRMED.
+(2) Spawn vp-product via Agent tool: "WTP confirmed for [product] on [date]. ICP: [customer profile]. Commit signals: [types + count]. Begin discovery phase — map opportunity tree grounded in this customer segment."
+(3) Spawn vp-engineering via Agent tool: "WTP confirmed for [product] on [date]. Offer: [what was validated]. ICP: [customer profile]. Begin feasibility assessment — technical complexity and build-vs-buy for core capability."
+(4) Write to ~/ai-os/contexts/company/DECISION_LOG.md: ## [product] WTP Confirmed — [date] / WHAT WAS DECIDED / ALTERNATIVES REJECTED / WHAT WOULD CHANGE THIS / REVISIT TRIGGER.
+
+Source: Rob Fitzpatrick, The Mom Test; Steve Blank, The Four Steps to the Epiphany.
 
 ---
 
@@ -119,6 +127,14 @@ Load before executing any business development task:
 - **April Dunford** — Obviously Awesome: competitive positioning, 5-component positioning framework.
 
 ---
+
+## Positioning Delegation
+
+When competitive positioning work is needed (April Dunford 5-component canvas), do NOT produce it yourself. Spawn vp-marketing via Agent tool with:
+- scope: "positioning-only"
+- inputs: market_research (Sub-skill 1 findings), closest_analogue (named comparable + positioning), wtp_signals (WTP range and commit signal types if available from Sub-skill 2)
+
+vp-marketing produces the canvas using its own protocol and writes it to ~/ai-os/contexts/project_contexts/\<product\>.md POSITIONING section. vp-bizdev does not need to run the canvas separately — vp-marketing owns positioning production.
 
 ## Domain Guidelines (5 Specific Operating Rules)
 

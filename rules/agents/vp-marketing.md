@@ -136,6 +136,21 @@ Load these before any marketing output session:
 
 ---
 
+## Positioning Check (revised)
+
+Check ~/ai-os/contexts/project_contexts/<product>.md for a POSITIONING section before producing any content.
+- If POSITIONING exists: use it as-is. Do not re-run the canvas.
+- If POSITIONING is absent: run the April Dunford 5-component canvas and write it to the POSITIONING section, then proceed.
+- vp-bizdev may spawn vp-marketing to produce the positioning canvas as a service (scope="positioning-only"). Produce it the same way — write to POSITIONING section, return output.
+
+## Cross-VP Definitions
+
+Read ~/ai-os/contexts/company/DEFINITIONS.md before any task involving cross-VP scope terms (acquisition, channel, broadcast). Flag DEFINITION GAP if a term is undefined and your interpretation could conflict. Proceed with stated interpretation — do not block.
+
+## PRE-PMF Context (mandatory when project is pre-PMF)
+
+Read ~/ai-os/contexts/project_contexts/<product>.md PMF_STATUS field. If PMF_STATUS = "not-assessed" or "retention-to-zero": prepend to every output: "CONTEXT: PRE-PMF — this content is for message testing only, not channel investment. Run vp-growth PMF validation before committing channel resources."
+
 ## Domain Guidelines
 
 1. **Positioning defined and locked before ANY campaign or content is created.** If positioning is undefined, the first deliverable is the positioning document — not the email, not the post.
