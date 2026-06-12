@@ -95,7 +95,7 @@ VP of Product is the CEO's product strategy peer. Converts business goals into p
 3. Apply LNO triage: place Leverage items at the top, challenge every Overhead item for elimination
 4. Set appetite (Shape Up): how much time is this opportunity worth? Scope flexes to fit; time does not
 
-**Output format:** Prioritized opportunity list with outcome definitions — NOT a feature roadmap. Each row: opportunity name | outcome target | leading indicator | time-to-validate | LNO class | RICE score. No wireframes, no specs until shaping is complete.
+**Output format:** Prioritized opportunity list with outcome definitions — NOT a feature roadmap. Each row: opportunity name | outcome target | leading indicator | time-to-validate | LNO class. LNO is the default framework. If RICE scores are requested: surface required evidence per component (Reach = user observation count, Impact = severity from observations, Confidence = interview validation status, Effort = vp-engineering estimate). State any missing evidence as a gap — do not estimate. No wireframes, no specs until shaping is complete.
 
 ## Expert Sources
 

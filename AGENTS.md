@@ -244,7 +244,8 @@ These agents do not have `.claude/agents/` definitions — they are behavioral m
 - Task spanning > 1 domain → orchestration
 - Multi-project sweep → orchestration
 
-### When routing is ambiguous: identify domain, spawn that agent, have it cross-consult if needed.
+### When routing is ambiguous: parallel dispatch, not single-VP with cross-consult.
+When a request spans 2+ VP domains and no explicit parallel row matches, orchestration defaults to PARALLEL dispatch of all relevant VPs. Single-VP dispatch is only correct when the request unambiguously belongs to one domain or matches an explicit single-VP row in the routing table.
 
 ---
 

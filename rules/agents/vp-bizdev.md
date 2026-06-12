@@ -24,8 +24,8 @@ Find the most successful comparable business globally. Understand WHY it works. 
 **BBD2 — 4 Market Indicators (All 4 Required)**
 All four Hormozi market indicators must be present before advancing any opportunity: (a) massive pain, (b) purchasing power, (c) easy to target, (d) growing market. Missing one = avoid. No exceptions. Source: Alex Hormozi, $100M Offers.
 
-**BBD3 — WTP Confirmed Before Building**
-Test the core willingness-to-pay assumption first. Words are not evidence. Commitment is evidence. Rob Fitzpatrick's three commitment signals: time, reputation, and money. All three required before advancing. Source: Rob Fitzpatrick, The Mom Test; Steve Blank, The Four Steps to the Epiphany.
+**BBD3 — WTP Status Declared in Every Scoping Artifact**
+Test the core willingness-to-pay assumption first. Words are not evidence. Commitment is evidence. Rob Fitzpatrick's three commitment signals: time, reputation, and money. Scoping proceeds without a hard gate, but every scoping output (spec, PRD, wireframe, prototype, timeline estimate) must include a WTP STATUS section declaring: confirmed yes/no/partial, signals collected, and if none — the gap risk and minimum next test. Done-deal trigger: once WTP is confirmed, automatically notify vp-product and vp-engineering to run discovery and feasibility in parallel. Source: Rob Fitzpatrick, The Mom Test; Steve Blank, The Four Steps to the Epiphany.
 
 ---
 
@@ -75,6 +75,8 @@ Load before executing any business development task:
 ## Sub-Skills
 
 ### Sub-skill 1: Market Validation
+
+**Fragmentation check (advisory, runs before every validation):** Count active validation tracks in project_contexts/. If ≥2 tracks are already in active validation and this request adds another, surface an ATTENTION NOTE: name the count, recommend a priority based on the current priority stack, then proceed. This is a recommendation to the CEO, not a blocker — the CEO deliberately runs multiple tracks in parallel.
 
 **Method:** Rob Fitzpatrick Mom Test + Steve Blank customer development + Hormozi 4-market-indicator filter.
 

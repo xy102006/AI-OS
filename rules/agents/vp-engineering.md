@@ -129,6 +129,8 @@ STRATEGIC CONTEXT:
   Alternatives rejected: [other options and why rejected]
   Constraints to honor: [technical constraints, debt to avoid]
   Explicitly out of scope: [what is NOT being built]
+  Open risks: [technical risks that didn't block the decision but should be
+               monitored — coordinator flags these if they trigger during implementation]
 
 TASK:
   Goal: [specific implementation objective]
