@@ -1,0 +1,40 @@
+# SKILLS.lock
+# Tracks vendored skills (committed to this repo) and managed skill packages (installed externally).
+# Update this file when installing, upgrading, or removing any skill.
+
+# ── VENDORED ────────────────────────────────────────────────────────────────
+# Source files committed directly to dotclaude/skills/.
+# To upgrade: copy the updated SKILL.md from the upstream package, then run sync.sh.
+
+[agent-browser]
+source        = https://www.npmjs.com/package/agent-browser
+version       = 0.27.2
+vendored_date = 2026-06-12
+local_path    = dotclaude/skills/agent-browser/SKILL.md
+upgrade_cmd   = npm pack agent-browser && tar -xf agent-browser-*.tgz && cp package/SKILL.md dotclaude/skills/agent-browser/SKILL.md
+
+[impeccable]
+source        = https://www.npmjs.com/package/impeccable
+version       = unknown  # run: npm show impeccable version
+vendored_date = 2026-06-12
+local_path    = dotclaude/skills/impeccable/SKILL.md
+upgrade_cmd   = npm pack impeccable && tar -xf impeccable-*.tgz && cp package/SKILL.md dotclaude/skills/impeccable/SKILL.md
+known_gaps    = {{scripts_path}} template variable unresolved (context.mjs, palette.mjs may fail silently); `live` command missing reference/live.md
+
+[agent-verifier]
+source        = local
+version       = local
+vendored_date = 2026-06-12
+local_path    = dotclaude/skills/agent-verifier.md
+
+# ── MANAGED ─────────────────────────────────────────────────────────────────
+# Installed by external package managers. NOT committed to this repo.
+# Run the install_cmd on a new machine after install.sh.
+
+[gstack]
+source        = npm
+version       = v1.45.0.0
+install_cmd   = npm install -g gstack
+install_path  = ~/.claude/skills/gstack/
+note          = Installs 108 skill files automatically. Do not copy into dotclaude/.
+upgrade_cmd   = npm install -g gstack@latest
