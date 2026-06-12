@@ -18,8 +18,13 @@ Maps task types to the right skill/agent/axiom combination. When a request comes
 | System design / architecture | brainstorming | Plan | planning-architecture | Never design during execution |
 | Shipping / deployment | /ship | — | shipping | Tests → review → push → PR |
 | QA / browser testing | /qa | — | testing | Real browser, not mocked |
+| Agentic browser interaction (multi-step, auth, data extraction) | agent-browser skill | frontend-engineer / qa-test-engineer | FE2, FE3 | Use snapshot+ref model; agent-browser vitals for LCP/INP verification |
+| React component debugging (re-renders, hydration, Suspense) | agent-browser skill | frontend-engineer | FE1, FE3 | `agent-browser open --enable react-devtools` + react tree/inspect/renders |
 | Performance / health check | /health | — | — | Before and after major changes |
 | Claude Code questions | — | claude-code-guide | — | API, SDK, hooks, slash commands |
+| Frontend task with visual/aesthetic dimension | Load DES1-DES10 axioms + invoke impeccable skill | frontend-engineer | DES1-DES10, FE1-FE10 | Two-layer system: DES1-DES10 = interaction principles (always); impeccable = anti-slop + execution quality (when visual dimension exists). Declare brand vs. product register first. |
+| UI design from scratch — brand register (landing pages, marketing, campaigns) | impeccable skill → brand.md | frontend-engineer | DES1-DES10 | Invoke impeccable. Declare brand register. Run two-pass slop test. Font selection procedure (reflex-reject list). OKLCH. Optional 3 dials: DESIGN_VARIANCE (how experimental, 0–10) · MOTION_INTENSITY (how animated, 0–10) · VISUAL_DENSITY (how dense, 0–10). |
+| UI design for product/app — product register (dashboards, tools, app UI) | impeccable skill → product.md | frontend-engineer | DES1-DES10 | Invoke impeccable. Declare product register. Goal: earned familiarity. 8-state interaction coverage required per component. |
 | New repo evaluation | ADVISOR.md protocol | — | — | 5-step skill advisor |
 | Priority review | — | — | — | Prompt every 2-4 weeks |
 
