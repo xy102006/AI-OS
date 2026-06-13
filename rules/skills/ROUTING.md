@@ -14,7 +14,8 @@ Maps task types to the right skill/agent/axiom combination. When a request comes
 | Code review | code-review / /review | — | engineering | Check correctness, not style |
 | Security review | security-review / /cso | — | — | OWASP + STRIDE |
 | Writing (Xiaozhe's voice) | — | writing-agent | communication | CARE format + What→So What→Now What |
-| Market research / competitive analysis | — | research-agent | research-analysis | Cite sources, show methodology |
+| Deep research / multi-source report | deep-research skill | — | — | Invoke /deep-research. Always: scratchpad first, hidden-assumption check, search before synthesizing, cite every claim, embed visuals, update existing file (never recreate). |
+| Market research / competitive analysis | deep-research skill | — | research-analysis | Same as deep research. Cross-language search. Cite sources. |
 | System design / architecture | brainstorming | Plan | planning-architecture | Never design during execution |
 | Shipping / deployment | /ship | — | shipping | Tests → review → push → PR |
 | QA / browser testing | /qa | — | testing | Real browser, not mocked |

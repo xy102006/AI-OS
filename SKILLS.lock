@@ -21,6 +21,13 @@ local_path    = dotclaude/skills/impeccable/SKILL.md
 upgrade_cmd   = npm pack impeccable && tar -xf impeccable-*.tgz && cp package/SKILL.md dotclaude/skills/impeccable/SKILL.md
 known_gaps    = {{scripts_path}} template variable unresolved (context.mjs, palette.mjs may fail silently); `live` command missing reference/live.md
 
+[deep-research]
+source        = local  # adapted from Mywork_vscode/deep_research_agent/.deep_research_rules
+version       = local
+vendored_date = 2026-06-13
+local_path    = dotclaude/skills/deep-research/SKILL.md
+note          = Extends built-in deep-research with: scratchpad discipline, hidden-assumption check, criteria-first framing, cross-language search, multi-pass drafting, Python visualization, update-not-recreate rule. Shadows the built-in skill — vendored file takes precedence.
+
 [agent-verifier]
 source        = local
 version       = local
