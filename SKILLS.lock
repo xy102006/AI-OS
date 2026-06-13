@@ -38,6 +38,14 @@ local_path    = dotclaude/skills/agent-verifier.md
 # Installed by external package managers. NOT committed to this repo.
 # Run the install_cmd on a new machine after install.sh.
 
+[printing-press-library]
+source        = https://github.com/mvanhorn/printing-press-library
+version       = latest (auto-updated)
+install_cmd   = npx skills add mvanhorn/printing-press-library/skills/printing-press-library -g -y
+install_path  = ~/.agents/skills/printing-press-library/ (symlinked → ~/.claude/skills/printing-press-library)
+upgrade_cmd   = npx skills update printing-press-library -g
+note          = Discovery skill only — NOT the full catalog. Lets agents search 255 CLIs and surface install options on demand. Go not required for discovery. Medium Risk from Gen+Snyk. Individual CLIs installed separately via: npx -y @mvanhorn/printing-press-library install <name>
+
 [last30days]
 source        = https://github.com/mvanhorn/last30days-skill
 version       = 3.3.2
