@@ -161,12 +161,53 @@ agent-browser screenshot --annotate bug-evidence.png
 
 **Diagnose install issues:** `agent-browser doctor`
 
+## Batch command (multi-step in one invocation)
+
+Run multiple commands atomically — stops on first error with `--bail`:
+
+```bash
+agent-browser batch \
+  '["open"]' \
+  '["network","route","*","--abort","--resource-type","script"]' \
+  '["navigate","http://localhost:3000/target"]'
+```
+
+Useful for: setting up network intercepts + cookies before first navigation, or chaining a fixed sequence of actions without round-trips.
+
+## HAR recording (network traffic capture)
+
+```bash
+agent-browser network har start           # begin recording all requests/responses
+agent-browser network har stop trace.har  # save HAR file to disk
+```
+
+## Multi-session (parallel isolated browsers)
+
+```bash
+agent-browser --session a open https://app.example.com
+agent-browser --session b open https://app.example.com
+agent-browser --session a fill @e1 "alice@test.com"
+agent-browser --session b fill @e1 "bob@test.com"
+```
+
+Each `--session <name>` is an isolated browser with its own cookies, tabs, and refs. Use for multi-user flows or parallel agents.
+
+## Observability dashboard
+
+```bash
+agent-browser dashboard start      # live viewport + activity feed at http://localhost:4848
+agent-browser dashboard stop
+agent-browser dashboard start --port 9000
+```
+
 ## When to load a specialized skill
 
 ```bash
 agent-browser skills get electron      # VS Code, Slack desktop, Discord, Figma
 agent-browser skills get slack         # Slack workspace automation
 agent-browser skills get dogfood       # Exploratory QA / bug hunts
+agent-browser skills get agentcore     # AWS Bedrock AgentCore cloud browser
+agent-browser skills get core --full   # Complete capability reference (all sections)
 ```
 
 ## Safety

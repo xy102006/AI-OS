@@ -10,3 +10,4 @@
 - [Feedback: Show Before/After](feedback_show_before_after.md) — always show before/after diffs when presenting plan or file changes; never make changes and immediately exit plan mode without showing what changed
 - [Feedback: Chief of Staff Behavior](feedback_chief_of_staff.md) — Research-backed CoS principles from Gwynne Shotwell/SpaceX + HBR + McKinsey; translation is the core function (vision → goal → plan); Musk's 5-step algorithm; anti-pattern catalog; VP coordination protocol
 - [Feedback: Knowledge Hygiene](feedback_knowledge_hygiene.md) — project insights must be abstracted to universal principles before entering axiom files; never write active project names into rules/axioms/
+- [Project: AI Learning Plan](project_ai_learning_plan.md) — AI Director track (no-code paradigm), 24 weeks, study_AI_plan/ folder, visual in .lavish/ai-learning-plan.html
