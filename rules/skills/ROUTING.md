@@ -14,6 +14,7 @@ Maps task types to the right skill/agent/axiom combination. When a request comes
 | Code review | code-review / /review | — | engineering | Check correctness, not style |
 | Security review | security-review / /cso | — | — | OWASP + STRIDE |
 | Writing (Xiaozhe's voice) | — | writing-agent | communication | CARE format + What→So What→Now What |
+| What people actually say about X right now (last 30 days) | last30days skill | — | — | Invoke /last30days <topic>. Searches Reddit, X, YouTube, HN, Polymarket, GitHub in parallel. Use for: trend research, pre-meeting intel, product sentiment, what communities are saying. Requires API keys for X/YouTube/TikTok (setup wizard on first run). |
 | Deep research / multi-source report | deep-research skill | — | — | Invoke /deep-research. Always: scratchpad first, hidden-assumption check, search before synthesizing, cite every claim, embed visuals, update existing file (never recreate). |
 | Market research / competitive analysis | deep-research skill | — | research-analysis | Same as deep research. Cross-language search. Cite sources. |
 | System design / architecture | brainstorming | Plan | planning-architecture | Never design during execution |

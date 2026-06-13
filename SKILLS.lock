@@ -38,6 +38,14 @@ local_path    = dotclaude/skills/agent-verifier.md
 # Installed by external package managers. NOT committed to this repo.
 # Run the install_cmd on a new machine after install.sh.
 
+[last30days]
+source        = https://github.com/mvanhorn/last30days-skill
+version       = 3.3.2
+install_cmd   = npx skills add mvanhorn/last30days-skill -g
+install_path  = ~/.agents/skills/last30days/ (symlinked → ~/.claude/skills/last30days)
+upgrade_cmd   = npx skills update last30days -g
+note          = Managed by `npx skills`. NOT vendored — symlink only. Security: High Risk flags from Gen + Snyk (runs full Bash + network scripts). Reddit/HN/Polymarket/GitHub work zero-config; X/YouTube/TikTok require API keys on first run.
+
 [gstack]
 source        = npm
 version       = v1.45.0.0
