@@ -96,6 +96,14 @@ install_path  = ~/.agents/skills/last30days/ (symlinked → ~/.claude/skills/las
 upgrade_cmd   = npx skills update last30days -g
 note          = Managed by `npx skills`. NOT vendored — symlink only. Security: High Risk flags from Gen + Snyk (runs full Bash + network scripts). Reddit/HN/Polymarket/GitHub work zero-config; X/YouTube/TikTok require API keys on first run.
 
+[compound-engineering-plugin]
+source        = https://github.com/EveryInc/compound-engineering-plugin
+version       = latest (auto-updated)
+install_cmd   = npx skills add EveryInc/compound-engineering-plugin -g -y
+install_path  = ~/.agents/skills/ce-*/ (36 skills)
+upgrade_cmd   = npx skills update EveryInc/compound-engineering-plugin -g
+note          = 36 skills. Core loop: ce-strategy → ce-brainstorm → ce-plan → ce-work → ce-review → ce-compound. Key differentiator: ce-compound documents learnings to docs/solutions/ — knowledge flywheel. CLI install (`npx skills`) only installs JS-based skills; PromptScript-format skills (ce-work, ce-compound, etc.) install as-is and work fine in Claude Code. USER INSTRUCTION: Route ALL new ideas through ce-brainstorm → ce-plan. Entire team uses this loop.
+
 [gstack]
 source        = npm
 version       = v1.45.0.0

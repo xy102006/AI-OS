@@ -8,7 +8,7 @@ Maps task types to the right skill/agent/axiom combination. When a request comes
 
 | Task Type | Primary Skill | Agent | Axioms to Load | Notes |
 |-----------|--------------|-------|---------------|-------|
-| New feature / new product | brainstorming → writing-plans | Plan | product-building | Always brainstorm before building |
+| New feature / new product / new idea | ce-brainstorm → ce-plan → ce-work | Plan | product-building | ALWAYS route new ideas through ce-brainstorm first (WHAT to build), then ce-plan (HOW), then ce-work (execute). After execution: ce-compound to document learnings. User + entire team uses this loop for every new idea. |
 | Bug / unexpected behavior | systematic-debugging / /investigate | Explore | ENG-001 | Get a stack trace first |
 | Mobile / environment-specific bug | systematic-debugging | Explore | ENG-001 | ENG-001 mandatory — platform divergence is a root cause problem |
 | Code review | code-review / /review | — | engineering | Check correctness, not style |
@@ -35,10 +35,12 @@ Maps task types to the right skill/agent/axiom combination. When a request comes
 ## Decision Logic
 
 1. **Is there a debug-related symptom?** → Load ENG-001 first. Get evidence before writing any fix.
-2. **Is there a new feature or product to build?** → Brainstorming first. Never skip to code.
+2. **Is there a new feature, product, or idea?** → ce-brainstorm first. Never skip to code.
 3. **Is the request vague?** → Plan mode. Ask clarifying questions before routing.
 4. **Does the task span multiple domains?** → List candidates, don't pick silently.
 5. **Is there an external repo to evaluate?** → Run ADVISOR.md protocol.
+6. **Connecting to any external website, API, or tool?** → CLI-first. Discovery chain: (1) check printing-press-library catalog (`/printing-press-library`) → (2) search `printingpress.dev/search?q=all` → (3) create CLI with `/printing-press` skill (~45 min, user supervision) → (4) MCP only if no CLI exists or CLI creation isn't feasible. Never use raw web calls when a CLI exists.
+7. **Just finished solving something non-trivial?** → Run ce-compound to document the learning while context is fresh. Knowledge compounds.
 
 ---
 
