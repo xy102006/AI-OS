@@ -53,6 +53,12 @@ Tier classification (see rules/company/TASK_TIERS.md) is required before dispatc
 8. **Is this a Tier 3 task?** → Run grill-with-docs + ce-strategy BEFORE dispatching any agent.
 9. **Is this any implementation task?** → /tdd gate before ce-work. ROUTE-INV-03.
 10. **Is this a code change touching auth, PII, input handling, or external APIs?** → /cso gate before multi-skill review synthesis. ROUTE-INV-09.
+11. **Which model runs ce-plan?**
+    - Tier 1 (Patch): ce-plan runs in the active session model (Sonnet is acceptable for a simple patch plan).
+    - Tier 2 (Feature): ce-plan MUST run inside the `coordinator` agent (Opus). Do not invoke `/ce-plan` directly — invoke `coordinator` and let it call ce-plan. Coordinator runs claude-opus-4-8.
+    - Tier 3 (System): ce-plan MUST run inside the `coordinator` agent (Opus), after orchestration dispatches. Never invoke `/ce-plan` directly for system-level planning. ROUTE-INV-11.
+
+Add to invariants: **ROUTE-INV-11** — Tier 2 and Tier 3 ce-plan must run inside the coordinator (Opus). Direct `/ce-plan` invocation from a Sonnet session is a Tier 1-only pattern.
 
 ---
 

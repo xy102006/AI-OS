@@ -11,10 +11,11 @@ Every task must be classified before any agent is dispatched. Tier classificatio
 
 ### Tier 1 — Patch
 **Signal:** Single-file change, bug fix, config update, dependency bump, small copy change.
+**Model for ce-plan:** Active session model (Sonnet acceptable — patch plans are straightforward).
 
 **CE chain:**
 ```
-ce-plan → /tdd gate (≥1 passing test) → ce-work → ce-simplify-code → ce-commit
+ce-plan [Sonnet ok] → /tdd gate (≥1 passing test) → ce-work → ce-simplify-code → ce-commit
 ```
 
 Skip: ce-strategy, grill-with-docs, ce-brainstorm, ce-doc-review, /to-prd, /to-issues, multi-skill review, /land-and-deploy.
@@ -25,11 +26,12 @@ Skip: ce-strategy, grill-with-docs, ce-brainstorm, ce-doc-review, /to-prd, /to-i
 
 ### Tier 2 — Feature
 **Signal:** New component, new API endpoint, UI change, multi-file change, new integration.
+**Model for ce-plan:** Opus — route through the `coordinator` agent. Do NOT invoke `/ce-plan` directly from a Sonnet session. The coordinator runs claude-opus-4-8 and invokes ce-plan internally.
 
 **CE chain:**
 ```
-ce-brainstorm → ce-plan → ce-doc-review → /tdd gate → ce-work → ce-simplify-code
-  → [ce-debug if failures] → multi-skill review → ce-commit-push-pr → ce-compound
+[coordinator (Opus)] ce-brainstorm → ce-plan → ce-doc-review → /tdd gate → ce-work
+  → ce-simplify-code → [ce-debug if failures] → multi-skill review → ce-commit-push-pr → ce-compound
 ```
 
 Skip: ce-strategy, grill-with-docs (unless code is unfamiliar — then /zoom-out first), /to-prd, /to-issues, /land-and-deploy.
@@ -40,13 +42,14 @@ Skip: ce-strategy, grill-with-docs (unless code is unfamiliar — then /zoom-out
 
 ### Tier 3 — System
 **Signal:** New product, cross-system architectural change, multi-team scope, greenfield project, foundational infrastructure.
+**Model for ce-plan:** Opus — route through `orchestration` → `coordinator`. Never invoke `/ce-plan` directly. Orchestration (Opus) runs ce-strategy first; coordinator (Opus) runs ce-plan.
 
 **CE chain:**
 ```
-grill-with-docs → ce-strategy → ce-brainstorm → ce-plan → ce-doc-review
-  → /to-prd → /to-issues → /tdd gate → ce-work → ce-simplify-code
-  → [ce-debug if failures] → multi-skill review → ce-commit-push-pr
-  → /land-and-deploy → ce-compound
+[orchestration (Opus)] grill-with-docs → ce-strategy →
+[coordinator (Opus)] ce-brainstorm → ce-plan → ce-doc-review → /to-prd → /to-issues
+  → /tdd gate → ce-work → ce-simplify-code → [ce-debug if failures]
+  → multi-skill review → ce-commit-push-pr → /land-and-deploy → ce-compound
 ```
 
 **Classification cues:** "new product", "redesign the architecture", "cross-system", "greenfield", "foundational".

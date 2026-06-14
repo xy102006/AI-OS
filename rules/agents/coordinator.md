@@ -25,10 +25,10 @@ The coordinator never implements directly — it ensures implementation is done 
    - Output contract: what this agent must produce for downstream agents to consume
    - Invariants: what must NOT change (API contracts, data schemas, behavioral rules, ENG-* axioms)
    - Task tier classification
-7. Apply CE execution standard by tier:
-   - Tier 1: ce-plan → /tdd gate → ce-work → ce-simplify-code → ce-commit
-   - Tier 2: ce-brainstorm → ce-plan → ce-doc-review → /tdd gate → ce-work → ce-simplify-code → [ce-debug if failures] → multi-skill review → ce-commit-push-pr → ce-compound
-   - Tier 3: full chain per orchestration.md (grill-with-docs + ce-strategy before brainstorm)
+7. Apply CE execution standard by tier. For Tier 2 and Tier 3, the coordinator (Opus) invokes ce-plan directly — it does NOT delegate ce-plan to a domain agent running Sonnet. Planning is an Opus-level responsibility; implementation (ce-work) is delegated to Sonnet domain agents.
+   - Tier 1: [domain agent or direct] ce-plan → /tdd gate → ce-work → ce-simplify-code → ce-commit
+   - Tier 2: [coordinator, Opus] ce-brainstorm → ce-plan → ce-doc-review → [delegate to domain agent, Sonnet] /tdd gate → ce-work → ce-simplify-code → [ce-debug if failures] → [coordinator resumes] multi-skill review → ce-commit-push-pr → ce-compound
+   - Tier 3: full chain per orchestration.md. orchestration (Opus) → coordinator (Opus) runs ce-plan; domain agents (Sonnet) run ce-work and implementation.
 8. Assign each sub-task to its executor:
    - File reads/grep → direct tool calls (fastest, cheapest)
    - Domain implementation → the specialist agent for that domain
