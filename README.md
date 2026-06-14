@@ -2,7 +2,7 @@
 
 **The blank-slate problem:** Claude out of the box knows nothing about you. Every session you re-explain who you are, what you're building, and how you like to work. You manually invoke the right tool if you remember it exists. Nothing carries over. You get a capable assistant with amnesia and no accountability.
 
-AI OS is a personal operating system built on top of Claude Code that eliminates all of that. It gives Claude a stable identity, automatic skill routing, cross-session memory, and a growing library of verified personal commands — so every session starts from a known state, not zero.
+AI OS is a personal operating system built on top of Claude Code that eliminates all of that. It gives Claude a stable identity, automatic skill routing, cross-session memory, a compound engineering execution standard, and a growing knowledge flywheel — so every session starts from a known state and every completed task makes the next one faster.
 
 ---
 
@@ -10,43 +10,150 @@ AI OS is a personal operating system built on top of Claude Code that eliminates
 
 ```
 ~/ai-os/
-├── AGENTS.md              # session-start protocol, loaded by ~/CLAUDE.md
+├── AGENTS.md                    # session-start protocol + 5 universal agent rules
+├── CHANGELOG.md                 # version history
+├── SKILLS.lock                  # skill manifest — CE + Pocock + GStack + custom
 ├── rules/
-│   ├── SOUL.md            # AI identity and behavioral baseline
-│   ├── USER.md            # deep user profile (background, goals, blind spots)
-│   ├── COMMUNICATION.md   # response style and format rules
-│   └── axioms/            # 131-axiom expert library (Hormozi, Fogg, Cialdini…)
+│   ├── SOUL.md                  # AI identity, behavioral baseline, session rituals
+│   ├── USER.md                  # deep user profile (background, goals, blind spots)
+│   ├── COMMUNICATION.md         # response style and format rules
+│   ├── company/
+│   │   └── TASK_TIERS.md        # 3 task tiers + failure taxonomy + model routing
+│   ├── agents/
+│   │   ├── coordinator.md       # CIV pattern + CE standard + review synthesis protocol
+│   │   └── orchestration.md     # entry point, tier classification, team assembly
+│   ├── skills/
+│   │   └── ROUTING.md           # task→skill routing table + ROUTE-INV-01–11 invariants
+│   └── axioms/                  # 131-axiom expert library (Hormozi, Fogg, Cialdini…)
 ├── dotclaude/
-│   ├── commands/          # 5 TDD-verified personal slash-commands
-│   ├── agents/            # 14 VP-layer domain agents
-│   └── skills/            # vendored skills (agent-browser, impeccable, skill-router…)
-├── contexts/memory/       # auto-memory index, trust ledger, CHECKPOINT.md
-├── sync.sh                # pulls Claude's in-session edits back into the repo
-└── SKILLS.lock            # skill manifest — tracked like a package registry
+│   ├── commands/                # 5 TDD-verified personal slash-commands
+│   ├── agents/                  # 14 domain agents (VP layer + engineering)
+│   └── skills/                  # vendored skills (agent-browser, impeccable, skill-router…)
+├── contexts/
+│   ├── memory/                  # auto-memory, trust ledger, CHECKPOINT.md, OBSERVATIONS.md
+│   ├── project_contexts/        # per-project state files
+│   └── company/                 # DECISION_LOG.md — settled decisions agents cannot relitigate
+└── periodic_jobs/
+    ├── observer.py              # daily: captures new patterns from session transcripts
+    └── reflector.py             # weekly: promotes recurring patterns → axiom files
 ```
 
 `~/CLAUDE.md` is 6 lines. It loads `~/ai-os/AGENTS.md`. Everything else flows from there.
 
 ---
 
-## The 4 things that matter
+## Three-tier skill hierarchy
 
-**1. Identity layer that persists**
-`SOUL.md`, `USER.md`, and `COMMUNICATION.md` give Claude a stable personality and deep context about the user — background, active projects, blind spots, north star. The AI doesn't start as a blank slate; it starts as a briefed collaborator.
+Every task routes through three skill layers in order. Each layer fills gaps the layer above doesn't cover.
 
-**2. Automatic skill routing**
-[hussi9/skill-router](https://github.com/hussi9/skill-router) intercepts every task with a 3-question triage (BROKEN / BUILD / OPERATE) and routes to the right skill without being told. 95.2% routing accuracy. Say "I need a spec" — the router finds `/agent-brief` automatically.
+```
+Tier 1 — Compound Engineering (CE)         ← default spine for all work
+  36 skills. Core loop: ce-strategy → ce-brainstorm → ce-plan → ce-work → ce-compound
+  Philosophy: 80% plan, 20% execute. Every solution gets documented.
 
-**3. Cross-session memory (CoALA 4-tier)**
-- `MEMORY.md` — always-on typed procedural rules and preferences
-- `supermemory` MCP — episodic memory with cross-session semantic search
-- `gbrain` MCP — code-indexed symbol-level memory
-- `CHECKPOINT.md` — working task state, written at session end, restored at start
+Tier 2 — Matt Pocock skills                ← fills CE gaps, zero overlap
+  29 skills. Key fills:
+    /grill-with-docs     → domain vocabulary before a new system task
+    /tdd                 → TDD enforcer (fires before ce-work; requires ≥1 passing test)
+    /zoom-out            → codebase map for unfamiliar code
+    /prototype           → throwaway POC before committing to a solution
+    /to-prd + /to-issues → issue tracking from a ce-plan output
+    /improve-codebase-architecture → broad refactoring sweep
+    /diagnose            → hard bug specialist when ce-debug is exhausted
+    /review              → spec-alignment in multi-skill code review
 
-Nothing lost between sessions.
+Tier 3 — GStack (~40 skills)               ← fills remaining gaps
+  Browser QA, security audit, ship/deploy, analytics, iOS QA, Lavish artifacts
 
-**4. TDD-verified custom skills**
-5 personal slash-commands built with RED-GREEN-REFACTOR applied to documentation: run the agent *without* the skill first to observe failure modes, then write a spec that explicitly closes those loopholes. Skills are tracked in `SKILLS.lock` with version and test status.
+Fallback — in-house OS custom commands     ← last resort only
+  /agent-brief, /context-checkpoint, /ecomm-audit, /vendor-eval, /prompt-harden
+```
+
+---
+
+## Task complexity tiers
+
+Every implementation task is classified before any agent is dispatched. Tier determines which CE chain runs and which model handles planning.
+
+| Tier | Signal | ce-plan model | CE chain |
+|---|---|---|---|
+| **T1 — Patch** | Single-file, bug fix, config | Sonnet (direct) | ce-plan → /tdd gate → ce-work → ce-simplify-code → ce-commit |
+| **T2 — Feature** | Multi-file, new component, endpoint | **Opus** via coordinator | ce-brainstorm → ce-plan → ce-doc-review → /tdd gate → ce-work → multi-skill review → ce-commit-push-pr → ce-compound |
+| **T3 — System** | Greenfield, cross-system, architecture | **Opus** via orchestration → coordinator | grill-with-docs → ce-strategy → ce-brainstorm → ce-plan → /to-prd → /to-issues → /tdd gate → ce-work → multi-skill review → ce-commit-push-pr → /land-and-deploy → ce-compound |
+
+**Model rule:** Opus plans, Sonnet executes. `/ce-plan` invoked directly from a Sonnet session is Tier 1 only. For Tier 2 and Tier 3, the request routes through the `coordinator` agent (Opus), which calls ce-plan internally. `ce-work` and implementation are then delegated to Sonnet domain agents.
+
+---
+
+## How code gets reviewed
+
+Every significant code change runs three reviewers independently in parallel — never a single-skill review.
+
+```
+ce-code-review   → CE lens: compound engineering principles, simplicity, documentation
+/code-review     → GStack lens: correctness bugs, efficiency, reuse
+/review (Pocock) → Spec-alignment lens: does implementation match original intent?
+
+One reviewer is designated adversarial: finds what the others missed.
+  → Its output goes directly to the user, bypassing synthesis.
+
+Separate synthesis coordinator (not the implementation coordinator):
+  → Section 1: ce-code-review verbatim
+  → Section 2: /code-review verbatim
+  → Section 3: /review verbatim
+  → Section 4: synthesis — conflicts resolved by protocol
+       Security findings (any reviewer) → non-negotiable block
+       Correctness conflicts → most specific evidence wins
+       Style conflicts → existing codebase patterns win
+```
+
+Security-touching changes (auth, PII, input handling, external APIs) require `/cso` (OWASP + STRIDE) to complete before synthesis.
+
+---
+
+## The knowledge flywheel
+
+Every completed task feeds back into the OS. Nothing is discarded.
+
+```
+ce-work completes
+    ↓
+ce-compound  →  docs/solutions/<task>.md  (project-level: what was solved and how)
+    ↓
+observer.py (daily)  →  contexts/memory/OBSERVATIONS.md  (patterns across sessions)
+    ↓
+reflector.py (weekly)  →  rules/axioms/<domain>.md  (universal principles)
+    ↓
+next task loads axioms → better plan → better output
+```
+
+The OS gets measurably smarter each week without any manual curation step.
+
+---
+
+## The 5 always-on rules
+
+Wired into every agent — main session, VP agents, coordinator, domain agents. No exceptions.
+
+1. **ce-plan required for all new work** — ce-brainstorm defines WHAT; ce-plan defines HOW. No new work starts without ce-plan output. Superpowers `brainstorming` and `writing-plans` are secondary (only if ce-plan surfaces a gap).
+2. **CLI first** — external service or API → CLI > MCP > raw web. Discovery: printing-press-library → printingpress.dev → /printing-press skill → MCP last resort.
+3. **Multi-skill code review** — 3 reviewers parallel, separate synthesis coordinator, one adversarial reviewer direct to user.
+4. **Plan review skills only after a plan exists** — /plan-ceo-review, /autoplan, etc. are review tools, not creation tools.
+5. **Task tier classification before dispatch** — no agent is dispatched without a tier. Tier determines CE chain and model assignment.
+
+---
+
+## Model assignment
+
+| Role | Model | Reason |
+|---|---|---|
+| orchestration (Chief of Staff) | claude-opus-4-8 | Project classification, team assembly, synthesis |
+| coordinator | claude-opus-4-8 | Task decomposition, ce-plan (Tier 2+), review synthesis |
+| vp-engineering, vp-product, vp-growth, vp-marketing, vp-bizdev | claude-opus-4-8 | Strategy-level decisions; peer to CEO |
+| security-engineer | claude-opus-4-8 | Security decisions are never low-tier |
+| no-mistake | claude-opus-4-8 | Pre-push quality pipeline |
+| backend-architect, frontend-engineer, qa-test-engineer, data-engineer, devops-sre | claude-sonnet-4-6 | Implementation and coding |
+| Lookups / formatting | claude-haiku-4-5 | Cheapest tier for retrieval-only work |
 
 ---
 
@@ -60,74 +167,55 @@ Nothing lost between sessions.
 
 > Write a spec for my checkout flow.
 
-Same output. No prompt engineering required. The OS already knows the output format, the constraints, the user's context, and which skill to invoke. A vague prompt delivers what a fully-engineered one used to.
-
----
-
-## What jobs this OS does
-
-AI OS covers the full workflow — from raw idea to shipped feature — without requiring the user to know which tool to pick at each step.
-
-**Turn raw ideas into specs**
-Got a voice memo, a brain dump, or a half-formed idea? `/agent-brief` converts any unstructured input into a structured spec (goal, success criteria, risks, open questions, execution order) — without hallucinating features, adding timelines, or making platform recommendations. The router triggers it automatically on any vague or conversational input.
-
-**Research before you build**
-`last30days` surfaces live social signals from Reddit, HN, X, and Polymarket — what people are actually saying about a topic right now, not what an LLM memorized. `deep-research` runs a structured multi-source investigation with adversarial verification and cited output. Both feed directly into `/agent-brief` when the task calls for it.
-
-**Evaluate build vs. buy decisions**
-`/vendor-eval` scores any tool, service, or platform across 6 dimensions (functional fit, technical fit, TCO, security, vendor health, operational cost) and returns a weighted recommendation with go/no-go verdict. No more gut-feel tool decisions.
-
-**Build features with guardrails**
-`feature-dev` gates development through 7 phases: Discovery → Codebase Exploration → Clarifying Questions → Architecture Design → Implementation → Quality Review → Summary. `frontend-design` commits to a bold aesthetic before writing a line of code. Neither starts without a brief.
-
-**Audit what you have**
-`/ecomm-audit` scores a store or page across 7 conversion dimensions (trust signals, product clarity, pricing, CTA, checkout friction, mobile, performance) — each 0–10 against industry benchmarks — and returns a SHIP-READY / NEEDS WORK / BLOCKED verdict. It doubles as a launch gate (7.0+ overall, no dimension below 6).
-
-**Harden agents before deploying them**
-`/prompt-harden` stress-tests any agent system prompt against 5 adversarial personas (boundary pusher, ambiguous requester, edge case finder, prompt injector, confused user) before it goes to production. Returns a READY / NEEDS REVISION / BLOCKED verdict with specific failure modes and a revised prompt.
-
-**Save and restore session state**
-`/context-checkpoint` writes `CHECKPOINT.md` in 6 terse sections at session end. The next session restores full context in seconds — no re-onboarding, no re-explanation. Combined with supermemory and gbrain, state is never lost.
-
-**Get a second opinion from a VP**
-14 domain agents are on call: VP of Product, VP of Bizdev, VP of Engineering, VP of Growth, VP of Marketing, Backend Architect, Security Engineer, Data Engineer, DevOps/SRE, QA Engineer, and more. Each brings a distinct lens. Route to them through the orchestration agent or invoke directly.
+Same output. No prompt engineering required. The OS knows the output format, the constraints, the user's context, and which skill to invoke. A vague prompt delivers what a fully-engineered one used to.
 
 ---
 
 ## Stack
 
-| Layer | What |
-|---|---|
-| Core | Claude Code CLI |
-| Managed skills | GStack (~40 skills) + superpowers plugin (14 skills) |
-| Routing | hussi9/skill-router |
-| Custom commands | 5 personal slash-commands (TDD-verified) |
-| Agents | 14 VP-layer domain agents |
-| Automation | `observer.py` (daily) + `reflector.py` (weekly axiom PRs) |
+| Layer | What | Skills |
+|---|---|---|
+| Core | Claude Code CLI | — |
+| Compound Engineering (spine) | EveryInc/compound-engineering-plugin | 36 CE skills (`ce-strategy`, `ce-plan`, `ce-work`, `ce-compound`, …) |
+| Gap filler | mattpocock/skills | 29 skills (`/tdd`, `/zoom-out`, `/grill-with-docs`, `/prototype`, `/diagnose`, …) |
+| Remaining gaps | GStack v1.58+ | ~40 skills (browser QA, ship, deploy, iOS, security audit, …) |
+| Routing | hussi9/skill-router | 3-question triage (BROKEN / BUILD / OPERATE), 95.2% accuracy |
+| Custom commands | in-house (TDD-verified) | `/agent-brief`, `/context-checkpoint`, `/ecomm-audit`, `/vendor-eval`, `/prompt-harden` |
+| Agents | Claude Code native `.claude/agents/` | 14 agents: 5 VPs + orchestration + coordinator + 6 domain agents + no-mistake |
+| Memory | supermemory MCP + gbrain MCP | Episodic (supermemory) + code-indexed (gbrain) cross-session memory |
+| Automation | observer.py + reflector.py | Daily observation capture → weekly axiom promotion |
 
 ---
 
 ## Install
 
 ```bash
+# 1. Clone the repo
 git clone git@github.com:xy102006/AI-OS.git ~/ai-os
 bash ~/ai-os/install.sh          # copies dotclaude/ → ~/.claude/
-npm install -g gstack            # installs ~40 managed skills
+
+# 2. Install managed skill packages
+npm install -g gstack            # ~40 GStack skills
+npx skills add EveryInc/compound-engineering-plugin -g  # 36 CE skills
+npx skills add mattpocock/skills -g                      # 29 Pocock skills
+
+# 3. Wire the loader
+# Add to ~/CLAUDE.md:
+# Read and follow ~/ai-os/AGENTS.md immediately.
 ```
 
-Then add one line to `~/CLAUDE.md`:
-```
-Read and follow ~/ai-os/AGENTS.md immediately.
-```
+See `SKILLS.lock` for exact versions and upgrade policy. Skill upgrades are planned migration events — never run with `-y` automatically.
 
 ---
 
-## What's next
+## Pending validation (Phases 9–11)
 
-- Multi-machine sync via `dotclaude/` + GitHub Actions
-- Observation → axiom pipeline fully automated (no human review step)
-- Public skill template for the broader Claude Code community
+The CE methodology is live. Two validation gates must pass before it becomes mandatory:
+
+- **Phase 9:** 10-task parallel trial — CE chain vs. prior OS. CE must win ≥3 of 4 metrics (completion rate, token cost, correctness, correction rate). Starts automatically with next real implementation task.
+- **Phase 10:** ce-debug ENG-001 validation on 3 real bugs. Must require causal evidence before proposing a fix on all 3 runs.
+- **Phase 11:** systematic-debugging demotion (conditional on Phase 10 pass).
 
 ---
 
-**v1.0.0** — 2026-06-13
+**v1.1.1** — 2026-06-14
