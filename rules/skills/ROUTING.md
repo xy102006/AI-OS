@@ -8,7 +8,9 @@ Maps task types to the right skill/agent/axiom combination. When a request comes
 
 | Task Type | Primary Skill | Agent | Axioms to Load | Notes |
 |-----------|--------------|-------|---------------|-------|
-| New feature / new product / new idea | ce-brainstorm → ce-plan → ce-work | Plan | product-building | ALWAYS route new ideas through ce-brainstorm first (WHAT to build), then ce-plan (HOW), then ce-work (execute). After execution: ce-compound to document learnings. User + entire team uses this loop for every new idea. |
+| New feature / new product / new idea | ce-brainstorm → ce-plan → ce-work | Plan | product-building | ALWAYS route new ideas through ce-brainstorm first (WHAT to build), then ce-plan (HOW), then ce-work (execute). After execution: ce-compound to document learnings. User + entire team uses this loop for every new idea. Superpowers `brainstorming` and `writing-plans` are SECONDARY — only invoke if ce-plan surfaces a gap. Never as first step. |
+| Code review (any significant change) | /ce-code-review + /code-review + /review (parallel) → coordinator synthesizes | coordinator | — | Run all three independently. Debate/compare findings. Release ONE consolidated report. Never single-skill review. |
+| Plan review (after ce-plan has run) | /plan-ceo-review / /plan-eng-review / /autoplan | — | — | Review tools for an existing plan. Do NOT invoke during plan creation — ce-plan runs first. |
 | Bug / unexpected behavior | systematic-debugging / /investigate | Explore | ENG-001 | Get a stack trace first |
 | Mobile / environment-specific bug | systematic-debugging | Explore | ENG-001 | ENG-001 mandatory — platform divergence is a root cause problem |
 | Code review | code-review / /review | — | engineering | Check correctness, not style |

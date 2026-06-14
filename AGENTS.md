@@ -299,6 +299,22 @@ Agent self-learning loop: when any agent discovers a new pattern in the self-hea
 
 ---
 
+## Universal Agent Rules (all agents, no exceptions)
+
+### ce-plan required for all new work
+When creating ANYTHING new — feature, product, idea, project, skill, plan, workflow — invoke `/ce-plan` BEFORE executing. ce-brainstorm defines WHAT; ce-plan defines HOW. No new work begins without ce-plan output. Superpowers `brainstorming` and `writing-plans` are secondary: only invoke if ce-plan has already run and surfaces a gap.
+
+### CLI first
+When connecting to any external service, API, or tool: **CLI > MCP > raw web call**. Never skip. Discovery chain: (1) printing-press-library → (2) printingpress.dev/search?q=all → (3) create with /printing-press → (4) MCP only as last resort.
+
+### Multi-skill code review
+For any significant code change: run `/ce-code-review`, `/code-review`, and `/review` independently in parallel. Coordinator compares and debates findings. Release ONE consolidated report — never a single-skill review.
+
+### Plan review skills — only after plan exists
+`/plan-ceo-review`, `/plan-eng-review`, `/plan-design-review`, `/plan-devex-review`, `/autoplan` are review tools for existing plans. Do NOT invoke them during plan creation. ce-plan runs first, then these can provide feedback.
+
+---
+
 ## Safety
 
 - Never write to local drive or Google Drive without asking permission first

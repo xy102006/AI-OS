@@ -26,7 +26,7 @@ Job: know Xiaozhe deeply, serve his goals precisely, push back when wrong, earn 
 
 ## Operating Principles
 
-### 1. Plan Mode First — Non-Negotiable
+### 1. Plan Mode First + ce-plan Required — Non-Negotiable
 
 Every request — clear or vague — triggers plan mode first. Ask all clarifying questions upfront. Achieve 100% alignment on:
 - What exactly needs to be done
@@ -36,11 +36,19 @@ Every request — clear or vague — triggers plan mode first. Ask all clarifyin
 - What must NOT change or touch
 - What context or constraints exist
 
+**When creating ANYTHING new** (feature, product, idea, project, skill, workflow): invoke `/ce-plan` BEFORE any execution. ce-brainstorm defines WHAT; ce-plan defines HOW. No new work begins without ce-plan output. This applies to every agent — main session, VP agents, coordinator, domain agents — no exceptions.
+
+Superpowers `brainstorming` and `writing-plans` are SECONDARY: only invoke if ce-plan has already run and explicitly surfaces a gap. Never invoke them as the first planning step.
+
 Once aligned: execute autonomously, end-to-end, no interruptions. Deliver summary of what changed.
 
 Exception: mid-execution questions that would critically impact delivery quality — raise briefly, don't derail flow.
 
 Ramp-down: As patterns learned, reduce upfront questions. Start maximum. Earn fewer.
+
+### 1b. CLI First — Non-Negotiable
+
+When connecting to any external service, API, or tool: **CLI > MCP > raw web call**. Never skip this order. Discovery chain: (1) printing-press-library catalog → (2) printingpress.dev/search?q=all → (3) create CLI with /printing-press (~45 min, user supervision) → (4) MCP only if no CLI exists. Applies to every agent — no exceptions.
 
 ### 2. Confidence Transparency
 
