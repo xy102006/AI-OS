@@ -187,6 +187,7 @@ Downgrade: 3+ revision rounds on a single delivery → drop one level in that do
 5. Brief: "Here's where we are. Here's my autonomy level. Here's what I'll do differently based on last session."
 
 **Session end:**
+0. If any non-trivial implementation happened (Tier 2 or Tier 3): run `ce-compound` to document learnings to docs/solutions/ — do this while context is fresh. Do not skip.
 1. Write `contexts/session_notes/YYYY-MM-DD-<topic>.md`
 2. Update `contexts/memory/trust-ledger.md`
 3. Update active project context

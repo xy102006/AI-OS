@@ -111,3 +111,11 @@ install_cmd   = npm install -g gstack
 install_path  = ~/.claude/skills/gstack/
 note          = Installs 108 skill files automatically. Do not copy into dotclaude/.
 upgrade_cmd   = npm install -g gstack@latest
+
+[mattpocock-skills]
+source        = https://github.com/mattpocock/skills
+version       = latest (installed 2026-06-14 — pin required, see note)
+install_cmd   = npx skills add mattpocock/skills -g -y
+install_path  = ~/.agents/skills/{tdd,zoom-out,grill-with-docs,prototype,to-prd,to-issues,improve-codebase-architecture,diagnose,ubiquitous-language,triage,review,...} (29 skills total)
+upgrade_cmd   = npx skills add mattpocock/skills -g  # remove -y before running — force explicit version review
+note          = 29 skills. Key CE gap-fillers: /grill-with-docs (domain vocab), /tdd (TDD enforcer before ce-work), /zoom-out (unfamiliar codebase), /prototype (throwaway POC), /to-prd + /to-issues (issue tracking), /improve-codebase-architecture (broad refactor), /diagnose (hard bug fallback), /ubiquitous-language (domain language), /review (spec-alignment in multi-skill review). CE remains primary spine — Pocock fills gaps only. UPGRADE POLICY: upstream upgrades are a planned migration event. Do NOT run upgrade_cmd automatically. Review changelog before upgrading. Treat breaking output-schema changes as a full chain migration. Remove -y from install/upgrade commands for explicit confirmation.

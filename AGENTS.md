@@ -313,6 +313,14 @@ For any significant code change: run `/ce-code-review`, `/code-review`, and `/re
 ### Plan review skills — only after plan exists
 `/plan-ceo-review`, `/plan-eng-review`, `/plan-design-review`, `/plan-devex-review`, `/autoplan` are review tools for existing plans. Do NOT invoke them during plan creation. ce-plan runs first, then these can provide feedback.
 
+### Task tier classification before dispatch
+Before dispatching any implementation agent, classify the task tier (see rules/company/TASK_TIERS.md):
+- **Tier 1 (Patch):** single-file change → ce-plan → /tdd gate → ce-work → ce-simplify-code → ce-commit
+- **Tier 2 (Feature):** multi-file change → ce-brainstorm → ce-plan → ce-doc-review → /tdd gate → ce-work → [ce-debug if needed] → multi-skill review → ce-commit-push-pr → ce-compound
+- **Tier 3 (System):** cross-system/greenfield → grill-with-docs → ce-strategy → ce-brainstorm → ce-plan → ce-doc-review → /to-prd → /to-issues → /tdd gate → ce-work → [ce-debug] → multi-skill review → ce-commit-push-pr → /land-and-deploy → ce-compound
+
+Pass tier classification to all dispatched agents as part of their context package. Execution without tier classification is a routing violation.
+
 ---
 
 ## Safety
