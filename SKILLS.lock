@@ -32,7 +32,49 @@ note          = Extends built-in deep-research with: scratchpad discipline, hidd
 source        = local
 version       = local
 vendored_date = 2026-06-12
-local_path    = dotclaude/skills/agent-verifier.md
+status        = ARCHIVED 2026-06-13 — orphaned, zero connection to Phase 2 e-commerce work
+local_path    = dotclaude/skills/_archive/agent-verifier.md (removed from active dotclaude/skills/)
+
+[skill-router]
+source        = https://github.com/hussi9/skill-router
+version       = latest (manual install via npx skills)
+vendored_date = 2026-06-13
+local_path    = dotclaude/skills/skill-router/SKILL.md + dotclaude/skills/skill-router/SKILL.personal.md
+note          = Universal 3-question routing engine (BROKEN/BUILD/OPERATE). SKILL.personal.md contains xyang personal named chains and routing overrides — edit that file, not SKILL.md.
+
+# ── CUSTOM COMMANDS ──────────────────────────────────────────────────────────
+# Personal slash-commands written as skills. TDD-verified before deployment.
+# Tracked in dotclaude/commands/ and synced by sync.sh.
+
+[agent-brief]
+source        = custom
+version       = v1.1 (TDD-verified 2026-06-13)
+local_path    = dotclaude/commands/agent-brief.md
+note          = Converts voice dumps / brain dumps into structured SPEC.md. TDD RED-GREEN-REFACTOR complete. Rationalization table documents 6 baseline failure patterns.
+
+[context-checkpoint]
+source        = custom
+version       = v1.1 (TDD-verified 2026-06-13)
+local_path    = dotclaude/commands/context-checkpoint.md
+note          = Saves session state to CHECKPOINT.md in 6 terse sections. Rationalization table documents 5 baseline failure patterns.
+
+[ecomm-audit]
+source        = custom
+version       = v1.1 (TDD-verified 2026-06-13)
+local_path    = dotclaude/commands/ecomm-audit.md
+note          = 7-dimension conversion readiness audit with numeric scores. Phase 2 gate: 7.0+ overall, no dimension below 6. Rationalization table documents 6 baseline failure patterns.
+
+[vendor-eval]
+source        = custom
+version       = v1.0-DRAFT (baseline test pending — test on first real use)
+local_path    = dotclaude/commands/vendor-eval.md
+note          = 6-dimension build/buy/integrate scoring with weighted total and go/no-go verdict.
+
+[prompt-harden]
+source        = custom
+version       = v1.0-DRAFT (baseline test pending — test on first real use)
+local_path    = dotclaude/commands/prompt-harden.md
+note          = 5-persona adversarial stress test for agent system prompts. Returns READY/NEEDS REVISION/BLOCKED.
 
 # ── MANAGED ─────────────────────────────────────────────────────────────────
 # Installed by external package managers. NOT committed to this repo.

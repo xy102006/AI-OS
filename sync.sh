@@ -45,6 +45,18 @@ for item in "$DOTCLAUDE/skills/"*; do
   sync_item "$SOURCE/skills/$name" "$DOTCLAUDE/skills/" "skills/$name"
 done
 
+# Sync custom commands (personal slash-commands written as skills)
+mkdir -p "$DOTCLAUDE/commands"
+if [[ -d "$SOURCE/commands" ]]; then
+  if $DRY_RUN; then
+    echo "  [dry] commands/ (all .md files)"
+  else
+    cp "$SOURCE/commands/"*.md "$DOTCLAUDE/commands/" 2>/dev/null && \
+      echo "  [ok]  commands/ (all .md files)" || \
+      echo "  [skip] commands/ (no .md files found)"
+  fi
+fi
+
 echo ""
 if $DRY_RUN; then
   echo "Dry run complete. Re-run without --dry-run to apply."
